@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ABAP Selection Screen 연습</title>
+<meta name="claude:search" content="ABAP 입문자를 위한 Selection Screen 연습 문제 모음. PARAMETERS, SELECT-OPTIONS 선언과 SELECTION-SCREEN 블록, 줄, 설명 구성을 코드로 작성하고 화면을 미리 보며 채점한다. 목표 화면만 보여 주고 코드를 짜는 고난도 문제가 있다. 알고리즘 연습장과 같은 형태의 코딩 문제 사이트.">
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#1c2430;--mute:#5b6778;--line:#d5dce8;--light:#eef3fb;--navy:#14305c;--blue:#1f4e9c;--orange:#d98a1e;--green:#2f7d46;--red:#b03a3a;--fb:#fffdf6;--mono:'D2Coding','Consolas','DejaVu Sans Mono',monospace;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1520;--card:#18212f;--ink:#e3e9f4;--mute:#9aa7bd;--line:#2c3849;--light:#1f2b3d;--navy:#9cc0ff;--blue:#5b94ee;--orange:#e8a444;--green:#57b873;--red:#e06b6b;--fb:#1d2636;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1520;--card:#18212f;--ink:#e3e9f4;--mute:#9aa7bd;--line:#2c3849;--light:#1f2b3d;--navy:#9cc0ff;--blue:#5b94ee;--orange:#e8a444;--green:#57b873;--red:#e06b6b;--fb:#1d2636;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+header{background:#14305c;color:#fff;padding:10px 18px}header h1{font-size:17px;margin:0}header .sub{font-size:12px;opacity:.75}
+.app{display:grid;grid-template-columns:250px 1fr}
+nav{background:var(--card);border-right:1px solid var(--line);padding:6px 0 20px}
+nav a{display:block;padding:7px 16px;cursor:pointer;border-left:3px solid transparent;font-size:13px}nav a:hover,nav a.on{background:var(--light)}nav a.on{border-left-color:var(--blue);font-weight:700}
+nav .it{display:flex;gap:8px;align-items:center}nav .no{width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:var(--light);font-size:12px;font-weight:700;flex:none;border:1px solid var(--line)}
+nav a.pass .no{background:var(--green);color:#fff}nav a.fail .no{background:var(--red);color:#fff}nav .stars{font-size:11px;color:var(--orange);margin-left:30px}
+.prog{padding:10px 16px;font-size:12.5px;color:var(--mute)}.b2{height:6px;background:var(--light);border-radius:3px;margin-top:5px;overflow:hidden}.b2 i{display:block;height:100%;background:var(--green);width:0}
+main{padding:16px 20px 40px;min-width:0}h2{margin:0 0 4px;font-size:19px;color:var(--navy)}.lv{color:var(--orange);font-size:13px}.chip{display:inline-block;background:var(--light);border:1px solid var(--line);border-radius:10px;padding:0 9px;font-size:12px;margin:0 4px 4px 0}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:10px}
+@media(max-width:1100px){.cols{grid-template-columns:1fr}.app{grid-template-columns:200px 1fr}}@media(max-width:760px){.app{grid-template-columns:1fr}nav{max-height:190px;overflow-y:auto;border-right:0;border-bottom:1px solid var(--line)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:14px;overflow:hidden}.card>h3{margin:0;padding:8px 14px;font-size:13px;background:var(--light);color:var(--navy);border-bottom:1px solid var(--line)}
+.sec{padding:10px 14px;border-top:1px solid var(--line)}.sec:first-of-type{border-top:0}.sec h4{margin:0 0 4px;font-size:12.5px;color:var(--blue)}.sec ul{margin:4px 0 0;padding-left:20px}.ref{background:var(--fb)}.mu{color:var(--mute)}.pad{padding:12px 14px}
+code{font-family:var(--mono);background:var(--light);padding:0 4px;border-radius:3px;font-size:12.5px}
+details.hint{border-top:1px solid var(--line)}details.hint:first-child{border-top:0}details summary{padding:8px 14px;cursor:pointer;font-weight:600;color:var(--navy)}.hb{padding:2px 14px 12px}details.sol summary{color:var(--red)}.sb{padding:0 14px 12px}
+pre.sol{margin:6px 0;padding:10px 12px;background:var(--light);border:1px solid var(--line);border-radius:6px;font:12.5px var(--mono);overflow:auto}
+.bar{display:flex;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:5px 12px;cursor:pointer;font:inherit}.run{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}.gr{background:var(--green);color:#fff;border-color:var(--green);font-weight:700}
+textarea{display:block;width:100%;height:360px;border:0;outline:0;resize:vertical;padding:8px 10px;font:13px/20px var(--mono);white-space:pre;tab-size:2;background:var(--card);color:var(--ink)}
+.errbox{background:#fdecec;color:#7a1f1f;padding:8px 14px;font-size:13px}table.v,table.res{border-collapse:collapse;width:100%;font-size:12.5px}table.v th,table.v td,table.res th,table.res td{border-bottom:1px solid var(--line);padding:5px 10px;text-align:left;vertical-align:top}th{color:var(--mute);background:var(--light)}
+.verdict{padding:10px 14px;font-weight:700}.verdict.ok{background:#e9f6ec;color:#2f7d46}.verdict.ng{background:#fdecec;color:#b03a3a}td.ok{color:var(--green);font-weight:700}td.ng{color:var(--red);font-weight:700}
+.scr{margin:10px;border:1px solid var(--line);background:var(--bg);font:13px var(--mono);padding:8px 12px 10px;overflow-x:auto}.ttl{font-weight:700;color:var(--navy);border-bottom:1px solid var(--line);margin-bottom:8px;padding-bottom:4px}.ex{margin-top:8px;color:var(--mute);font-size:12px}
+.row{display:flex;align-items:center;min-height:26px;gap:6px}.lb{width:30ch;flex:none}.in{display:inline-block;border:1px solid var(--mute);background:var(--card);height:20px;padding:0 4px;line-height:18px;overflow:hidden;white-space:pre;position:relative}.rq{color:var(--red);position:absolute;right:3px}i{color:var(--mute);font-style:normal}.bt{border:1px solid var(--mute);padding:0 4px;background:var(--card)}
+.fr{border:1px solid var(--mute);margin:12px 0 6px;padding:10px 10px 4px;position:relative}.fr.nf{border-style:dashed}.ti{position:absolute;top:-10px;left:8px;background:var(--bg);padding:0 4px;color:var(--navy)}hr{border:0;border-top:1px solid var(--mute);margin:6px 0}
+.ln{position:relative;height:26px}.ln>span{position:absolute;top:2px;white-space:nowrap}
+</style>
+</head>
+<body>
+<header><h1>ABAP Selection Screen 연습</h1><span class="sub">PARAMETERS · SELECT-OPTIONS · SELECTION-SCREEN 6문제 · 연습장 해석기라 실제 SAP 화면과 조금 다를 수 있음</span></header>
+<div class="app"><nav id="nav"></nav><main>
+<h2 id="pTitle"></h2><div id="pTags"></div><div id="dictBar" style="margin:6px 0"></div>
+<div class="cols"><div>
+<div class="card" id="statement"></div>
+<div class="card"><h3>목표 화면 (이 화면이 나오게 만든다)</h3><div id="target"></div></div>
+<div class="card"><h3>Text Elements</h3><div id="texts"></div></div>
+</div><div>
+<div class="card"><h3>코드</h3><div class="bar"><button class="btn run" id="btnRun">실행</button><button class="btn gr" id="btnGrade">채점</button><button class="btn" id="btnReset">처음 코드로</button></div><textarea id="code" spellcheck="false" autocapitalize="off"></textarea></div>
+<div class="card"><h3>내 화면 미리보기</h3><div id="prev"></div><div id="errbox"></div></div>
+<div class="card" id="gradeCard" style="display:none"><h3>채점 결과</h3><div id="grade"></div></div>
+</div></div>
+<div class="card"><h3>생각 순서</h3><div id="hints"></div></div>
+<div class="card"><h3>정답 풀이와 설명</h3><details class="sol" id="solBox"><summary>먼저 직접 풀어 본 뒤에 열기</summary><div class="sb" id="solBody"></div></details></div>
+</main></div>
+<script>
+const E=(m,l)=>({msg:m,line:l}),U=s=>String(s||'').toUpperCase();
+const TODAY=(()=>{const d=new Date();return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')})();
+const DD={tb:{},de:{}};
+const SBK=[['MANDT','c',3,'CLNT','클라이언트',1],['CARRID','c',3,'CHAR','항공사 코드',1],['CONNID','n',4,'NUMC','항공편 번호',1],['FLDATE','d',8,'DATS','비행일',1],['BOOKID','n',8,'NUMC','예약 번호',1],['CUSTOMID','n',8,'NUMC','고객 번호',0],['CUSTTYPE','c',1,'CHAR','고객 유형',0],['SMOKER','c',1,'CHAR','흡연석 여부',0],['LUGGWEIGHT','p',8,'QUAN','수하물 무게',0],['WUNIT','c',3,'UNIT','중량 단위',0],['INVOICE','c',1,'CHAR','청구서 표시',0],['CLASS','c',1,'CHAR','좌석 등급',0],['FORCURAM','p',15,'CURR','외화 금액',0],['FORCURKEY','c',5,'CUKY','외화 통화',0],['LOCCURAM','p',15,'CURR','현지 통화 금액',0],['LOCCURKEY','c',5,'CUKY','현지 통화',0],['ORDER_DATE','d',8,'DATS','예약일',0],['COUNTER','n',8,'NUMC','판매 카운터',0],['AGENCYNUM','n',8,'NUMC','여행사 번호',0],['CANCELLED','c',1,'CHAR','취소 표시',0],['RESERVED','c',1,'CHAR','예약 표시',0],['PASSNAME','c',25,'CHAR','탑승자 이름',0],['PASSFORM','c',15,'CHAR','탑승자 호칭',0],['PASSBIRTH','d',8,'DATS','탑승자 생년월일',0]];
+const SFL=[['MANDT','c',3,'CLNT','클라이언트',1],['CARRID','c',3,'CHAR','항공사 코드',1],['CONNID','n',4,'NUMC','항공편 번호',1],['FLDATE','d',8,'DATS','비행일',1],['PRICE','p',15,'CURR','항공 운임',0],['CURRENCY','c',5,'CUKY','항공사 현지 통화',0],['PLANETYPE','c',10,'CHAR','항공기 기종',0],['SEATSMAX','i',10,'INT4','일반석 최대 좌석 수',0],['SEATSOCC','i',10,'INT4','일반석 이용 좌석 수',0],['PAYMENTSUM','p',17,'CURR','현재 예약 금액 합계',0],['SEATSMAX_B','i',10,'INT4','비즈니스석 최대 좌석 수',0],['SEATSOCC_B','i',10,'INT4','비즈니스석 이용 좌석 수',0],['SEATSMAX_F','i',10,'INT4','일등석 최대 좌석 수',0],['SEATSOCC_F','i',10,'INT4','일등석 이용 좌석 수',0]];
+const SRT=[['RENT_ID','c',5,'CHAR','대여 번호',1],['BOOK_ID','c',5,'CHAR','도서 번호',0],['MEMBER_NAME','c',40,'CHAR','회원 이름',0],['RENT_DATE','d',8,'DATS','대여일',0]];
+const DICT={
+ sflight:{variable:'gs_flight',fields:SFL,note:'SAP 항공편 운항 표준 테이블'},
+ sbook:{variable:'gs_book',fields:SBK,note:'SAP 항공편 예약 표준 테이블'},
+ srent:{variable:'gs_rent',fields:SRT,note:'연습장 전용 대여 테이블 정의 (실제 SAP 표준 테이블로 확인된 것은 아님)'}
+};
+for(const [table,d] of Object.entries(DICT)){
+ DD.tb[table]={};
+ for(const f of d.fields){
+  const k=f[0].toLowerCase(),de=table+'_'+k;
+  DD.tb[table][k]=de;DD.de[de]=[f[1],f[2]];
+ }
+}
+const dictHtml=table=>{
+ const d=DICT[table];
+ return '<div class="card" style="margin-top:8px"><h3>'+U(table)+' 테이블 필드</h3><div class="sec mu">'+d.note+'</div><table class="v"><tr><th>필드</th><th>Key</th><th>Type</th><th>길이</th><th>설명</th></tr>'+d.fields.map(f=>'<tr><td><code>'+f[0]+'</code></td><td>'+(f[5]?'✔':'')+'</td><td>'+f[3]+'</td><td>'+f[2]+'</td><td>'+f[4]+'</td></tr>').join('')+'</table></div>';
+};
+function tyOf(name,vars,ln,allowDDICField=false){const n=name.toLowerCase();
+ if(n==='sy-datum')return{k:'d'};if(n==='sy-uname')return{k:'c',len:12};
+ if('cnidtp'.length&&/^[cnidtp]$/.test(n))return{k:n,len:1};
+ if(n==='string')throw E('연습장은 TYPE string 입력 칸을 지원하지 않는다',ln);
+ if(DD.de[n]){const[k,l]=DD.de[n];return{k,len:l||1}}
+ if(n.includes('-')){const[v,f]=n.split('-');const t=vars[v]||(allowDDICField&&DD.tb[v]?v:null);const e=t&&DD.tb[t]&&DD.tb[t][f];if(e)return tyOf(e,vars,ln);throw E("'"+name+"' 을 찾을 수 없다 (DDIC 필드 또는 DATA/TABLES 선언을 확인)",ln)}
+ throw E('알 수 없는 Type: '+name,ln)}
+const vlen=t=>t.k==='c'||t.k==='n'?t.len:t.k==='i'?11:t.k==='d'?10:t.k==='t'?8:null;
+function stmts(src){let buf='';src.split('\n').forEach(L=>{if(L[0]==='*')L='';let s='',q=0;for(const ch of L){if(ch==="'")q=!q;if(ch==='"'&&!q)break;s+=ch}buf+=s+'\n'});
+ const out=[];let cur='',q=0,line=1,sl=0;
+ const push=(s,l)=>{const t=s.match(/'[^']*'|[^\s():,]+|[():,]/g)||[];if(!t.length)return;const ci=t.indexOf(':');
+  if(ci<0)return out.push({t,ln:l});const pre=t.slice(0,ci);let part=[];for(const x of t.slice(ci+1)){if(x===','){if(part.length)out.push({t:pre.concat(part),ln:l});part=[]}else part.push(x)}if(part.length)out.push({t:pre.concat(part),ln:l})};
+ for(let i=0;i<buf.length;i++){const c=buf[i];if(c==='\n')line++;if(c==="'")q=!q;
+  if(!sl&&!/\s/.test(c))sl=line;
+  if(c==='.'&&!q&&(i+1>=buf.length||/\s/.test(buf[i+1]))){push(cur,sl);cur='';sl=0}else cur+=c}
+ if(cur.trim())throw E('마지막 문장 끝에 마침표(.)가 없다',sl);return out}
+// Interpret the small INITIALIZATION subset taught in problem 5.
+const INIT_TODAY=Symbol("SY-DATUM");
+function initSelection(root,statements){
+ const fields={};
+ function collect(nodes){for(const n of nodes){if(n.name)fields[n.name]=n;if(n.ch)collect(n.ch);if(n.items)collect(n.items)}}
+ collect(root);
+ const meta={present:false,assigned:new Set(),ranges:{}},work={};
+ for(const n of Object.values(fields))if(n.k==='select'){
+  work[n.name]={sign:'',option:'',low:'',high:''};
+  meta.ranges[n.name]=n.lo!=null?[{sign:'I',option:n.hi!=null?'BT':'EQ',low:n.lo,high:n.hi||'',fromInit:false}]:[];
+ }
+ const value=(token,ln)=>{
+  if(/^'[^']*'$/.test(token||''))return token.slice(1,-1);
+  if(U(token)==='SY-DATUM')return INIT_TODAY;
+  if(/^\d+$/.test(token||''))return token;
+  throw E('INITIALIZATION에서 지원하는 값은 문자 리터럴, 숫자 및 SY-DATUM이다: '+token,ln);
+ };
+ const assign=(target,v,ln)=>{
+  const [name,component]=target.toLowerCase().split('-'),n=fields[name];
+  if(!n)throw E('선언되지 않은 선택 화면 변수: '+target,ln);
+  if(component){
+   if(n.k!=='select'||!Object.hasOwn(work[name],component))throw E('지원하지 않는 SELECT-OPTIONS 필드: '+target,ln);
+   if(['sign','option'].includes(component)&&v===INIT_TODAY)throw E('SIGN과 OPTION에는 날짜가 아닌 문자 조건 값을 넣는다.',ln);
+   work[name][component]=v;
+  }else{
+   if(n.k==='select')throw E('SELECT-OPTIONS는 SIGN, OPTION, LOW, HIGH 필드에 값을 넣는다',ln);
+   n.def=v===INIT_TODAY?'sy-datum':v;
+   n.defSystemDate=v===INIT_TODAY;
+   if(n.k==='radio'||n.k==='check')n.checked=U(v)==='X';
+   meta.assigned.add(name);
+  }
+ };
+ let active=false;
+ for(const {t,ln} of statements){
+  const kw=U(t[0]);
+  if(kw==='INITIALIZATION'){meta.present=true;active=true;continue}
+  if(['START-OF-SELECTION','END-OF-SELECTION','AT','LOAD-OF-PROGRAM','TOP-OF-PAGE','END-OF-PAGE','FORM'].includes(kw)){active=false;continue}
+  if(!active)continue;
+  const name=(t[1]||'').toLowerCase();
+  if(kw==='CLEAR'&&t.length===2){
+   const [base,component]=name.split('-'),n=fields[base];
+   if(!n)throw E('선언되지 않은 선택 화면 변수: '+name,ln);
+   if(n.k==='select'){
+    if(component&&Object.hasOwn(work[base],component))work[base][component]='';
+    else if(!component)work[base]={sign:'',option:'',low:'',high:''};
+    else throw E('지원하지 않는 SELECT-OPTIONS 필드: '+name,ln);
+   }else assign(name,'',ln);
+  }else if(kw==='MOVE'&&t.length===4&&U(t[2])==='TO'){
+   assign(t[3],value(t[1],ln),ln);
+  }else if(t.length===3&&t[1]==='='){
+   assign(t[0],value(t[2],ln),ln);
+  }else if(kw==='APPEND'&&(t.length===2||(t.length===4&&U(t[2])==='TO'&&name===t[3].toLowerCase()))){
+   const n=fields[name];
+   if(!n||n.k!=='select')throw E('APPEND할 SELECT-OPTIONS를 확인한다: '+name,ln);
+   meta.ranges[name].push({...work[name],fromInit:true});
+  }else throw E('INITIALIZATION에서는 CLEAR, MOVE, =, APPEND 문장을 연습한다: '+t.join(' '),ln);
+ }
+ for(const [name,rows] of Object.entries(meta.ranges))if(rows.length){
+  fields[name].lo=rows[0].low===INIT_TODAY?'sy-datum':rows[0].low||null;
+  fields[name].hi=rows[0].high===INIT_TODAY?'sy-datum':rows[0].high||null;
+  fields[name].loIsToday=rows[0].low===INIT_TODAY;
+  fields[name].hiIsToday=rows[0].high===INIT_TODAY;
+ }
+ return meta;
+}
+// Recognize NO-EXTENSION even when smart dashes or invisible copy/paste
+// characters are introduced. Keep quoted literals unchanged.
+function noExtensionLength(tokens,start){
+ for(let count=1;count<=3&&start+count<=tokens.length;count++){
+  const parts=tokens.slice(start,start+count);
+  if(parts.some(x=>x.startsWith("'")))break;
+  const keyword=parts.join('').replace(/[\u200B-\u200D\u2060\uFEFF]/g,'')
+    .replace(/[\u00AD\u2010-\u2015\u2212\uFE58\uFE63\uFF0D]/g,'-').toUpperCase();
+  if(keyword==='NO-EXTENSION')return count;
+ }
+ return 0;
+}
+function parse(src,tx){try{
+ const vars={},names=new Set(),root=[],stack=[root],blocks=[],radios=new Map();let line=null,pos=null;
+ const top=()=>stack[stack.length-1];
+ const add=(n)=>{if(line){n.pos=n.pos||pos;pos=null;line.items.push(n)}else top().push(n)};
+ const sym=(x)=>{const k=x.slice(5).toLowerCase();return tx.sym[k]!==undefined?tx.sym[k]:'(Text Symbol 없음)'};
+ const chk=(nm,ln)=>{if(nm.length>8)throw E(nm+' 은 '+nm.length+'글자다. PARAMETERS · SELECT-OPTIONS 이름은 8글자까지',ln);if(names.has(nm))throw E("'"+nm+"' 가 두 번 선언됐다",ln);names.add(nm)};
+ const statements=stmts(src);
+ for(const{t,ln}of statements){const kw=U(t[0]);
+  if(['START-OF-SELECTION','INITIALIZATION','AT','END-OF-SELECTION'].includes(kw))break;
+  if(kw==='DATA'&&U(t[2])==='TYPE')vars[t[1].toLowerCase()]=t[3].toLowerCase();
+  else if(kw==='TABLES')vars[t[1].toLowerCase()]=t[1].toLowerCase();
+  else if(kw==='PARAMETERS'){let nm=t[1].toLowerCase(),i=2,ty={k:'c',len:1};
+   if(t[2]==='('){ty={k:'c',len:+t[3]};i=5}chk(nm,ln);
+   const o={k:'param',name:nm,def:null,req:0,low:0,vl:null,hid:0,inLine:!!line};
+   while(i<t.length){const w=U(t[i]);
+    if(w==='TYPE'||w==='LIKE'){ty=tyOf(t[i+1],vars,ln,true);o.explicitType=true;i+=2}
+    else if(w==='LENGTH'){if('idt'.includes(ty.k))throw E('TYPE '+ty.k+' 에는 LENGTH 를 쓸 수 없다',ln);ty.len=+t[i+1];i+=2}
+    else if(w==='DECIMALS')i+=2;
+    else if(w==='DEFAULT'){let v=t[i+1];o.def=v[0]==="'"?v.slice(1,-1):v.toLowerCase();o.defSystemDate=U(v)==='SY-DATUM';i+=2}
+    else if(w==='OBLIGATORY'){o.req=1;i++}
+    else if(w==='LOWER'){o.low=1;i+=2}
+    else if(w==='AS'&&U(t[i+1])==='CHECKBOX'){o.k='check';i+=2}
+    else if(w==='RADIOBUTTON'){
+     o.k='radio';o.grp=(t[i+2]||'').toLowerCase();
+     if(U(t[i+1])!=='GROUP'||!o.grp||!/^[a-z0-9_]+$/i.test(o.grp))throw E('RADIOBUTTON GROUP 뒤에 그룹 이름을 지정한다.',ln);
+     if(o.grp.length>4)throw E('라디오 버튼의 그룹 이름은 4글자까지다 ('+o.grp+')',ln);
+     if(!radios.has(o.grp))radios.set(o.grp,[]);
+     radios.get(o.grp).push({node:o,ln});i+=3}
+    else if(w==='VISIBLE'){o.vl=+t[i+2];i+=3}
+    else if(w==='NO-DISPLAY'){o.hid=1;i++}
+    else if(w==='MODIF'){i+=3}
+    else if(noExtensionLength(t,i))throw E('NO-EXTENSION은 PARAMETERS가 아니라 SELECT-OPTIONS에 쓰는 옵션이다. 예: SELECT-OPTIONS so_date FOR gs_rent-rent_date NO-EXTENSION.',ln)
+    else throw E('연습장이 지원하지 않는 추가 옵션: '+t[i],ln)}
+   o.kk=ty.k;o.storageLen=ty.len;o.vlen=o.vl||vlen(ty);o.lbl=tx.sel[nm.toUpperCase()]||nm.toUpperCase();
+   if(o.def!=null&&!o.low&&ty.k==='c')o.def=o.def.toUpperCase();
+   if(o.def!=null&&ty.k==='i'&&/^[+-]?\d+$/.test(o.def))o.def=String(Number(o.def));
+   if(o.k!=='param'){
+    if(o.k==='radio'&&(ty.k!=='c'||ty.len!==1))throw E('라디오 버튼은 TYPE c LENGTH 1이어야 한다.',ln);
+    if(o.k==='check'&&(o.explicitType||ty.k!=='c'||ty.len!==1))throw E('AS CHECKBOX는 TYPE/LIKE 없이 선언하며 자동으로 문자 1칸이 된다.',ln);
+    if(o.k==='check'&&o.def!==null&&o.def!=='X'&&o.def.trim()!=='')throw E("체크박스 기본값은 'X' 또는 공백이어야 한다.",ln);
+    o.checked=U(o.def)==='X';
+   }
+   add(o)}
+  else if(kw==='SELECT-OPTIONS'){if(line)throw E('연습장에서는 BEGIN OF LINE 안에 SELECT-OPTIONS 를 지원하지 않는다',ln);
+   const nm=t[1].toLowerCase();chk(nm,ln);if(U(t[2])!=='FOR')throw E('SELECT-OPTIONS 이름 FOR 변수-필드. 형태로 쓴다',ln);
+   const ty=tyOf(t[3],vars,ln),[workArea,field]=t[3].toLowerCase().split('-'),source=(vars[workArea]||workArea)+'-'+field,o={k:'select',name:nm,source,vlen:vlen(ty),kk:ty.k,lbl:tx.sel[nm.toUpperCase()]||nm.toUpperCase(),noi:0,noe:0,req:0,lo:null,hi:null};
+   for(let i=4;i<t.length;){const w=U(t[i]),noExt=noExtensionLength(t,i);
+    if(noExt){o.noe=1;i+=noExt}
+    else if(w==='NO'&&U(t[i+1])==='INTERVALS'){o.noi=1;i+=2}
+    else if((w==='NO'&&U(t[i+1])==='EXTENSION')||w==='NO-EXTENTION')throw E('NO-EXTENSION처럼 영문 하이픈(-)을 붙여 입력한다.',ln);
+    else if(w==='OBLIGATORY'){o.req=1;i++}else if(w==='LOWER'){i+=2}else if(w==='MODIF'){i+=3}
+    else if(w==='DEFAULT'){const f=v=>v[0]==="'"?v.slice(1,-1):v.toLowerCase();o.lo=f(t[i+1]);i+=2;if(U(t[i])==='TO'){o.hi=f(t[i+1]);i+=2}}
+    else throw E('연습장이 지원하지 않는 추가 옵션: '+t[i],ln)}
+   add(o)}
+  else if(kw==='SELECTION-SCREEN'){const w=U(t[1]),w2=U(t[3]);
+   if(w==='BEGIN'&&w2==='BLOCK'){if(line)throw E('BEGIN OF LINE 안에서는 BLOCK 을 열 수 없다',ln);
+    const b={k:'block',id:t[4],frame:0,title:null,ch:[]};for(let i=5;i<t.length;i++){const x=U(t[i]);if(x==='FRAME')b.frame=1;if(x==='TITLE'){b.title=/^TEXT-/i.test(t[i+1])?sym(t[i+1]):'('+t[i+1]+')'}}
+    top().push(b);stack.push(b.ch);blocks.push(b)}
+   else if(w==='BEGIN'&&w2==='LINE'){if(line)throw E('BEGIN OF LINE 안에 또 BEGIN OF LINE 을 쓸 수 없다',ln);line={k:'line',items:[]};top().push(line)}
+   else if(w==='END'&&w2==='BLOCK'){const b=blocks[blocks.length-1];if(!b||b.id.toLowerCase()!==String(t[4]).toLowerCase())throw E('END OF BLOCK '+t[4]+' 의 짝이 되는 BEGIN OF BLOCK 이 없다',ln);blocks.pop();stack.pop()}
+   else if(w==='END'&&w2==='LINE'){if(!line)throw E('END OF LINE 의 짝이 되는 BEGIN OF LINE 이 없다',ln);line=null}
+   else if(w==='SKIP')add({k:'skip',n:t[2]?+t[2]:1});
+   else if(w==='ULINE')add({k:'uline'});
+   else if(w==='POSITION'){const v=U(t[2]);pos=v==='POS_LOW'?33:v==='POS_HIGH'?52:+t[2]}
+   else if(w==='COMMENT'){let i=2,p=t[2]==='('?'':t[2],nl=0;if(p[0]==='/'){nl=1;p=p.slice(1)}let len=null;
+    if(t[i+(p===''?0:1)]==='('){const j=i+(p===''?0:1);len=+t[j+1];i=j+3}else i++;
+    if(!/^TEXT-/i.test(t[i]||''))throw E('COMMENT 의 글자는 Text Symbol(TEXT-xxx)로 지정한다',ln);
+    if(U(t[i+1])==='FOR'&&(U(t[i+2])!=='FIELD'||!t[i+3]))throw E('FOR FIELD 뒤에 연결할 PARAMETERS 이름을 써야 한다',ln);
+    const c={k:'comment',nl,text:sym(t[i]),len,pos:+p||null,ff:U(t[i+1])==='FOR'?String(t[i+3]).toLowerCase():null};add(c)}
+   else throw E('연습장이 지원하지 않는 SELECTION-SCREEN 문장: '+t.slice(1,4).join(' '),ln)}
+ }
+ if(line)throw E('BEGIN OF LINE 에 짝이 되는 END OF LINE 이 없다',0);
+ if(blocks.length)throw E('BEGIN OF BLOCK '+blocks[blocks.length-1].id+' 에 짝이 되는 END OF BLOCK 이 없다',0);
+ for(const [g,entries] of radios){
+  if(entries.length<2)throw E("라디오 그룹 '"+g+"'에는 버튼이 두 개 이상 있어야 한다.",entries[0].ln);
+  const defaults=entries.filter(x=>x.node.def!==null);
+  if(defaults.length>1)throw E("라디오 그룹 '"+g+"'에는 DEFAULT를 하나만 지정한다.",defaults[1].ln);
+  if(defaults.length&&defaults[0].node.def!=='X')throw E("라디오 버튼의 DEFAULT 값은 'X'여야 한다.",defaults[0].ln);
+  if(defaults.length===0){entries[0].node.checked=true;entries[0].node.def='X';}
+ }
+ const init=tx.init?initSelection(root,statements):null;
+ return{root,init}}catch(e){if(e.msg)return{err:e};return{err:E('해석기 오류: '+e.message,0)}}}
+// Only exercises with freeNames compare a COMMENT's link to the actual same-line input,
+// rather than requiring the identifier used in the sample solution.
+function linkDesc(n,ns,st,freeNames){
+ if(!st||!n.ff)return '';
+ if(!freeNames)return ' · FOR FIELD '+n.ff;
+ const target=ns.find(x=>x.inLine&&!x.hid&&['param','check','radio'].includes(x.k)&&x.name===n.ff);
+ if(!target)return ' · FOR FIELD 연결 불일치 ('+n.ff+')';
+ const label=target.k==='check'?'체크박스':target.k==='radio'?'라디오 버튼':'입력 칸';
+ return ' · FOR FIELD: 같은 줄 '+label+' 연결';
+}
+function desc(ns,d,out,st,freeNames=false,groups=null,flexCharWidths=null){const p='　'.repeat(d),named=n=>freeNames?'':' '+n.name;
+ const groupLabel=name=>{if(!groups)return name;if(!groups.has(name))groups.set(name,groups.size+1);return groups.get(name)+' (이름 자유)'};
+ const paramWidth=n=>{
+  if(!flexCharWidths||!flexCharWidths.includes(n.name))return ' · 폭 '+(n.vlen==null?'?':n.vlen);
+  return n.kk==='c'&&Number.isInteger(n.storageLen)&&n.storageLen>=3?' · 길이 자유 (이름 3글자 저장 가능)':' · 이름 3글자 저장 가능한 문자형 필요';
+ };
+ for(const n of ns){
+ if(n.k==='param'){if(n.hid)out.push(p+'숨김 변수'+named(n));else out.push(p+'입력 칸'+named(n)+(n.inLine?'':' · 라벨 “'+n.lbl+'”')+paramWidth(n)+(st?' · 타입 '+n.kk:'')+(n.def!=null?' · 기본값 '+(String(n.def).toLowerCase()==='sy-datum'&&!n.defSystemDate?'문자열 sy-datum':String(n.def).toLowerCase()):'')+(n.req?' · 필수':'')+(n.low?' · 소문자 허용':''))}
+ else if(n.k==='check')out.push(p+'체크박스'+named(n)+(n.inLine?'':' · 라벨 “'+n.lbl+'”')+(n.checked?' · 처음부터 체크':''));
+ else if(n.k==='radio')out.push(p+'라디오'+named(n)+' · 그룹 '+groupLabel(n.grp)+(n.inLine?'':' · 라벨 “'+n.lbl+'”')+(n.checked?' · 처음부터 선택':''));
+ else if(n.k==='select')out.push(p+'SELECT-OPTIONS '+n.name+' · 라벨 “'+n.lbl+'” · 참조 '+U(n.source)+' · 폭 '+(n.vlen==null?'?':n.vlen)+(n.noi?' · to 칸 없음':'')+(n.noe?' · 다중선택 버튼 없음':'')+(n.req?' · 필수':'')+(n.lo!=null?' · 기본값 '+String(n.lo).toLowerCase()+(n.hi!=null?' ~ '+String(n.hi).toLowerCase():''):''));
+ else if(n.k==='skip')out.push(p+'빈 줄 '+n.n+'개');else if(n.k==='uline')out.push(p+'가로선');
+ else if(n.k==='comment')out.push(p+'설명 글자 “'+n.text+'”'+linkDesc(n,ns,st,freeNames));
+ else if(n.k==='block'){out.push(p+(n.frame?'테두리 상자':'테두리 없는 묶음')+' · 제목 “'+(n.title||'')+'”');desc(n.ch,d+1,out,st,freeNames,groups,flexCharWidths)}
+ else if(n.k==='line'){out.push(p+'한 줄 묶음');desc(n.items,d+1,out,st,freeNames,groups,flexCharWidths)}}return out}
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const fld=(w,v,r)=>'<span class="in" style="width:calc('+Math.min(w||12,34)+'ch + 12px)">'+esc(v==null?'':v)+(r?'<b class="rq">✔</b>':'')+'</span>';
+const dv=n=>n.defSystemDate?TODAY:n.def;
+function render(ns,inL){let h='';for(const n of ns){
+ if(n.k==='param'){if(!n.hid)h+='<div class="row"><span class="lb">'+esc(n.lbl)+'</span>'+fld(n.vlen,dv(n),n.req)+'</div>'}
+ else if(n.k==='check')h+='<div class="row">'+(n.checked?'☑':'☐')+' '+esc(n.lbl)+'</div>';
+ else if(n.k==='radio')h+='<div class="row">'+(n.checked?'◉':'○')+' '+esc(n.lbl)+'</div>';
+ else if(n.k==='select')h+='<div class="row"><span class="lb">'+esc(n.lbl)+'</span>'+fld(n.vlen,n.loIsToday===true||(n.loIsToday===undefined&&n.lo==='sy-datum')?TODAY:n.lo,n.req)+(n.noi?'':'<i>to</i>'+fld(n.vlen,n.hiIsToday===true||(n.hiIsToday===undefined&&n.hi==='sy-datum')?TODAY:n.hi))+(n.noe?'':'<span class="bt">⇨</span>')+'</div>';
+ else if(n.k==='skip')h+='<div style="height:'+n.n*26+'px"></div>';
+ else if(n.k==='uline')h+='<hr>';
+ else if(n.k==='comment')h+='<div class="row" style="padding-left:'+((n.pos||1)-1)+'ch">'+esc(n.text)+'</div>';
+ else if(n.k==='block')h+='<div class="fr'+(n.frame?'':' nf')+'">'+(n.title?'<span class="ti">'+esc(n.title)+'</span>':'')+render(n.ch)+'</div>';
+ else if(n.k==='line'){let cur=1,s='';for(const it of n.items){const p=it.pos||cur;let w,x;
+   if(it.k==='comment'){w=it.len||it.text.length;x='<span style="left:'+(p-1)+'ch">'+esc(it.text)+'</span>'}
+   else if(it.k==='param'){w=(it.vlen||12)+2;x='<span style="left:'+(p-1)+'ch">'+fld(it.vlen,dv(it),it.req)+'</span>'}
+   else{w=2;x='<span style="left:'+(p-1)+'ch">'+(it.k==='check'?(it.checked?'☑':'☐'):(it.checked?'◉':'○'))+'</span>'}
+   s+=x;cur=p+w+1}h+='<div class="ln">'+s+'</div>'}}return h}
+const screen=(m,t)=>'<div class="scr"><div class="ttl">'+esc(t)+'</div>'+render(m.root)+'<div class="ex">⊕ Execute (F8)</div></div>';
+const P=[];
+P.push({id:1,level:1,title:'PARAMETERS 기본 선언',tags:['PARAMETERS','TYPE','LENGTH','DEFAULT','OBLIGATORY'],strict:1,
+ desc:'목표 화면이 나오도록 <code>PARAMETERS</code> 세 개를 선언한다. 이름은 글자 10칸이며 반드시 입력해야 한다. 나이는 정수이고 처음 값은 20이다. 가입일은 날짜이고 처음 값은 오늘 날짜다.',
+ rules:['변수 이름은 Text Elements 표의 이름을 그대로 쓴다','PARAMETERS 이름은 8글자까지','날짜는 <code>TYPE sy-datum</code>, 오늘 날짜는 <code>DEFAULT sy-datum</code>'],
+ tx:{sel:{PA_NAME:'이름',PA_AGE:'나이',PA_JOIN:'가입일'},sym:{}},
+ starter:'REPORT yg01_201.\n\n* 여기에 PARAMETERS 를 선언한다\n\nSTART-OF-SELECTION.\n',
+ sol:'REPORT yg01_201.\n\nPARAMETERS: pa_name TYPE c LENGTH 10 OBLIGATORY,\n            pa_age  TYPE i DEFAULT 20,\n            pa_join TYPE sy-datum DEFAULT sy-datum.\n\nSTART-OF-SELECTION.\n',
+ hints:['<code>TYPE c</code> 는 <code>LENGTH</code> 를 빼면 1칸이다. 10칸이 되게 적는다.','<code>OBLIGATORY</code> 와 <code>DEFAULT</code> 는 TYPE 뒤에 이어 붙인다. 정수 <code>TYPE i</code> 에는 LENGTH 를 쓰지 않는다.'],
+ why:['선언이 체인 문장이라 쉼표로 이어 쓰고 마침표는 맨 끝에 한 번만 찍는다.','OBLIGATORY 를 붙이면 칸 안에 필수 표시(✔)가 생긴다.','sy-datum 으로 만든 칸은 폭이 10칸이다 (3-7).']});
+P.push({id:2,level:2,title:'체크박스와 라디오 버튼',tags:['AS CHECKBOX','RADIOBUTTON GROUP','DEFAULT'],
+ desc:'VIP 체크박스 하나와 언어 라디오 버튼 셋을 만든다. 라디오 그룹 이름은 <code>lang</code> 이고, 처음에는 한국어가 선택되어 있어야 한다.',
+ rules:['체크박스는 <code>AS CHECKBOX</code>, 라디오는 <code>RADIOBUTTON GROUP 그룹</code>','선택해 둘 버튼에는 <code>DEFAULT \'X\'</code>를 지정할 수 있다. 생략하면 그룹의 첫 버튼이 선택된다.','그룹 이름은 4글자까지'],
+ tx:{sel:{PA_VIP:'VIP 회원',PA_KOR:'한국어',PA_ENG:'영어',PA_JPN:'일본어'},sym:{}},
+ starter:'REPORT yg01_202.\n\n* 여기에 선언한다\n\nSTART-OF-SELECTION.\n',
+ sol:'REPORT yg01_202.\n\nPARAMETERS pa_vip AS CHECKBOX.\nPARAMETERS: pa_kor RADIOBUTTON GROUP lang DEFAULT \'X\',\n            pa_eng RADIOBUTTON GROUP lang,\n            pa_jpn RADIOBUTTON GROUP lang.\n\nSTART-OF-SELECTION.\n',
+ hints:['체크박스와 라디오에는 TYPE 이 필요 없다.','같은 그룹 이름을 세 줄에 모두 쓴다. DEFAULT \'X\' 는 한 줄에만 붙인다.'],
+ why:['같은 GROUP 이름끼리 묶여 하나만 고를 수 있다.','체크박스와 라디오는 칸 대신 맨 왼쪽 표시에 라벨이 따라온다.','그룹에 버튼이 하나뿐이면 오류다.']});
+P.push({id:3,level:2,dict:'sflight',title:'SELECT-OPTIONS 선언 (SFLIGHT 응용)',tags:['SELECT-OPTIONS','FOR','NO INTERVALS','NO-EXTENSION','DEFAULT'],
+ desc:'SFLIGHT 항공편 조회 화면을 구성한다. 위의 SFLIGHT 필드 확인하기 버튼으로 테이블 구조를 참고하여 SELECT-OPTIONS 네 개를 선언한다. 항공사는 추가 옵션 없이 조회하고, 항공편 번호는 to 칸이 없도록 한다. 비행일은 처음부터 2026-12-01 ~ 2026-12-31이 들어 있어야 한다. 항공기 기종은 다중 선택 버튼이 없으며 반드시 입력해야 한다.',
+ rules:['형태: <code>SELECT-OPTIONS 이름 FOR 변수-칸.</code>','to 칸 제거는 <code>NO INTERVALS</code>, 버튼 제거는 <code>NO-EXTENSION</code> (띄어쓰기가 다르다)','항공사는 추가 옵션 없이','날짜 기본값은 따옴표로 감싼다: <code>DEFAULT &apos;20261201&apos; TO &apos;20261231&apos;</code>'],
+ tx:{sel:{SO_CARR:'항공사',SO_CONN:'항공편 번호',SO_DATE:'비행일',SO_TYPE:'항공기 기종'},sym:{}},
+ starter:'REPORT yg01_203.\nDATA gs_flight TYPE sflight.\n\n* 여기에 SELECT-OPTIONS 를 선언한다\n\nSTART-OF-SELECTION.\n',
+ sol:'REPORT yg01_203.\nDATA gs_flight TYPE sflight.\n\nSELECT-OPTIONS: so_carr FOR gs_flight-carrid,\n                so_conn FOR gs_flight-connid NO INTERVALS,\n                so_date FOR gs_flight-fldate DEFAULT \'20261201\' TO \'20261231\',\n                so_type FOR gs_flight-planetype NO-EXTENSION OBLIGATORY.\n\nSTART-OF-SELECTION.\n',
+ hints:['변수 이름은 Text Elements 표를 보고 정한다. 각 SELECT-OPTIONS는 조회 의미에 맞는 SFLIGHT 필드를 참조해야 한다.','범위 기본값은 <code>DEFAULT 값 TO 값</code> 이다.'],
+ why:['FOR 뒤 변수에서 칸의 Type이 따라와 입력 칸 폭이 정해진다.','NO INTERVALS 는 to 칸, NO-EXTENSION 은 오른쪽 다중 선택 버튼만 없앤다.','SELECT-OPTIONS 는 비워 두면 조건 없음이다 (9-5).']});
+P.push({id:4,level:3,dict:'sbook',title:'FRAME 블록으로 묶기',tags:['BEGIN OF BLOCK','WITH FRAME TITLE','Text Symbol'],
+ desc:'SBOOK 항공편 예약 조회 화면이다. 목표 화면처럼 두 개의 테두리 상자로 묶는다. 위 상자 “조회 조건”에는 예약 번호, 좌석 등급, 항공사 현지 통화 기준 예약 금액의 SELECT-OPTIONS 세 개와 취소되지 않은 예약만 조회하는 체크박스 하나를 둔다. 아래 상자 “정렬”에는 라디오 버튼 둘(가격 높은 순이 처음 선택)을 둔다. 상자 제목은 Text Symbol 로 넣는다.',
+ rules:['<code>SELECTION-SCREEN BEGIN OF BLOCK 이름 WITH FRAME TITLE TEXT-b01.</code> … <code>END OF BLOCK 이름.</code>','상자 제목은 Text Symbols 표의 b01, b02','라디오 그룹 이름은 <code>srt</code>','<code>gs_book</code> 에서 참조할 필드는 위의 SBOOK 필드 확인하기 버튼을 참고한다.'],
+ tx:{sel:{SO_BOOK:'예약 번호',SO_CLASS:'좌석 등급',SO_PRICE:'현지 통화 금액',PA_VALID:'취소되지 않은 예약만',PA_PRICE:'가격 높은 순',PA_BOOK:'예약 번호순'},sym:{b01:'조회 조건',b02:'정렬'}},
+ starter:'REPORT yg01_204.\nDATA gs_book TYPE sbook.\n\n* 여기에 화면을 구성한다\n\nSTART-OF-SELECTION.\n',
+ sol:'REPORT yg01_204.\nDATA gs_book TYPE sbook.\n\nSELECTION-SCREEN BEGIN OF BLOCK b1 WITH FRAME TITLE TEXT-b01.\n  SELECT-OPTIONS: so_book  FOR gs_book-bookid,\n                  so_class FOR gs_book-class,\n                  so_price FOR gs_book-loccuram.\n  PARAMETERS pa_valid AS CHECKBOX.\nSELECTION-SCREEN END OF BLOCK b1.\n\nSELECTION-SCREEN BEGIN OF BLOCK b2 WITH FRAME TITLE TEXT-b02.\n  PARAMETERS: pa_price RADIOBUTTON GROUP srt DEFAULT \'X\',\n              pa_book  RADIOBUTTON GROUP srt.\nSELECTION-SCREEN END OF BLOCK b2.\n\nSTART-OF-SELECTION.\n',
+ hints:['블록 두 개를 차례로 연다. BEGIN 마다 END 가 하나씩 짝을 이룬다.','블록 안의 선언은 들여써도 되고 순서가 화면 순서다.'],
+ why:['블록 이름(b1, b2)은 짝을 맞추는 용도라서 화면에는 나오지 않으며 자유롭게 정해도 된다.','TITLE 뒤에 TEXT-b01 을 쓰면 Text Symbol 글자가 상자 제목이 된다.','화면 순서는 코드 순서와 같다.']});
+P.push({id:5,level:4,strict:1,freeRadioGroups:1,flexCharWidths:['pa_name'],dict:'srent',title:'화면만 보고 구성하기 (대여 조회)',tags:['화면만 제시','BLOCK','필수','NO INTERVALS','NO-EXTENSION','TYPE / LIKE','INITIALIZATION'],screenOnly:1,
+ desc:'목표 화면과 Text Elements 표를 보고 대여 조회 화면을 구성한다. 추가로 <code>INITIALIZATION</code> 이벤트에서 회원 이름과 대여일의 초기값을 설정한다.',
+ rules:['<code>gs_rent</code> 가 이미 선언되어 있다. 참조할 필드는 위의 SRENT 필드 확인하기 버튼을 참고한다','회원 이름은 필수 입력이고, 이름 세 글자를 저장할 수 있는 문자형이면 길이는 자유다. <code>LIKE gs_rent-member_name</code> 또는 <code>TYPE srent-member_name</code>도 사용할 수 있다. 목표 화면의 입력 칸 폭은 예시이며 회원 이름의 폭 자체는 채점하지 않는다.','라디오 그룹 이름은 4글자 이하로 직접 정한다. 두 버튼이 같은 그룹이어야 하며 그룹명 자체는 채점하지 않는다.','PA_ 및 SO_ 변수 이름은 Text Elements 표대로 쓰고, BLOCK 이름은 자유롭게 정한다.','<code>INITIALIZATION.</code>에서 회원 이름(<code>PA_NAME</code>)은 본인의 이름 세 글자로 초기화한다. 목표 화면의 홍길동은 예시다.','대여일(<code>SO_DATE</code>)은 <code>SY-DATUM</code>을 사용해 오늘 날짜만 조회하도록 초기화한다. SIGN은 I, OPTION은 EQ, HIGH는 빈 값이다. 초기화한 조건을 APPEND 한다.'],
+ tx:{init:true,sel:{PA_NAME:'회원 이름',SO_DATE:'대여일',SO_BOOK:'도서 번호',PA_LATE:'반납 지연만',PA_OLD:'오래된 순',PA_NEW:'최근 순'},sym:{b01:'대여 조건',b02:'표시 옵션'}},
+ starter:'REPORT yg01_205.\nDATA gs_rent TYPE srent.\n\n* 목표 화면을 보고 구성한다\n\nINITIALIZATION.\n\nSTART-OF-SELECTION.\n',
+ sol:'REPORT yg01_205.\nDATA gs_rent TYPE srent.\n\nSELECTION-SCREEN BEGIN OF BLOCK b1 WITH FRAME TITLE TEXT-b01.\n  PARAMETERS pa_name LIKE gs_rent-member_name OBLIGATORY.\n  SELECT-OPTIONS: so_date FOR gs_rent-rent_date NO-EXTENSION,\n                  so_book FOR gs_rent-book_id NO INTERVALS.\nSELECTION-SCREEN END OF BLOCK b1.\n\nSELECTION-SCREEN BEGIN OF BLOCK b2 WITH FRAME TITLE TEXT-b02.\n  PARAMETERS pa_late AS CHECKBOX.\n  PARAMETERS: pa_old RADIOBUTTON GROUP od DEFAULT \'X\',\n              pa_new RADIOBUTTON GROUP od.\nSELECTION-SCREEN END OF BLOCK b2.\n\nINITIALIZATION.\n  MOVE \'홍길동\' TO pa_name.\n\n  CLEAR so_date.\n  MOVE: \'I\' TO so_date-sign,\n        \'EQ\' TO so_date-option,\n        sy-datum TO so_date-low.\n  APPEND so_date.\n\nSTART-OF-SELECTION.\n',
+ hints:['위 상자에는 회원 이름 입력 칸 하나(필수, 길이 자유)와 SELECT-OPTIONS 둘이 있다. 회원 이름은 SRENT의 MEMBER_NAME 필드 타입을 참조하거나 문자형으로 선언한다. 대여일은 버튼이 없고 도서 번호는 to 칸이 없다.','아래 상자는 체크박스 하나와 라디오 둘이다. 두 라디오를 같은 그룹에 넣고 첫 번째가 처음부터 선택되도록 한다. 그룹명은 자유다.','<code>INITIALIZATION.</code>은 화면이 표시되기 전에 실행된다. 회원 이름은 MOVE 또는 = 문장으로 넣는다.','SELECT-OPTIONS는 먼저 CLEAR로 헤더 라인을 비운 뒤 SIGN, OPTION, LOW에 값을 넣고 APPEND로 조건 한 행을 추가한다. 오늘 날짜는 <code>SY-DATUM</code>이다.'],
+ why:['버튼이 없으면 NO-EXTENSION, to 칸이 없으면 NO INTERVALS 다.','회원 이름은 <code>LIKE gs_rent-member_name</code> 또는 <code>TYPE srent-member_name</code>으로 선언하면 SRENT의 MEMBER_NAME(문자 40자리) 타입을 가져온다. <code>TYPE c LENGTH 10</code> 등 이름 세 글자를 저장할 수 있는 문자형도 정답으로 인정하며, 입력 폭은 채점하지 않는다.','회원 이름은 홍길동이 아닌 본인의 세 글자 이름도 정답으로 인정한다.','SIGN = I는 포함, OPTION = EQ는 같은 값, LOW = SY-DATUM은 실행 날짜를 의미한다. HIGH는 CLEAR 후 빈 값으로 유지한다.','APPEND는 헤더 라인에 담긴 조건을 SELECT-OPTIONS 내부 테이블에 추가한다.','라디오 그룹명은 자유이며, 두 버튼의 그룹 관계 및 초기 선택을 확인한다.','채점은 화면 구성, 올바른 참조 필드, INITIALIZATION에서 설정한 이름 및 날짜 조건을 모두 확인한다.']});
+P.push({id:6,level:5,title:'화면만 보고 구성하기 (줄 · 설명 · 구분선)',tags:['화면만 제시','BEGIN OF LINE','COMMENT','SKIP','ULINE','FOR FIELD'],screenOnly:1,strict:1,freeNames:1,
+ desc:'목표 화면만 보고 코드를 쓴다. 라벨이 입력 칸 옆에 붙은 줄은 PARAMETERS 의 Selection Text 가 아니라 <code>COMMENT</code> 로 만든 것이다. 상자 안과 밖의 구성을 잘 나눠 본다.',
+ syntaxHint:'<ul><li><code>SELECTION-SCREEN BEGIN OF LINE.</code> … <code>END OF LINE.</code> : 한 줄에 여러 요소를 놓는다. 이 안의 PARAMETERS 는 라벨이 나오지 않는다.</li><li><code>SELECTION-SCREEN COMMENT 1(10) TEXT-c01 FOR FIELD pa_x.</code> : 1번째 칸부터 10칸에 글자를 놓고, 라벨이 pa_x 를 가리키게 한다.</li><li><code>SELECTION-SCREEN COMMENT /1(40) TEXT-c04.</code> : 줄 밖에서 쓰는 설명 한 줄 (<code>/</code> 는 새 줄).</li><li><code>SELECTION-SCREEN SKIP 1.</code> 빈 줄 / <code>SELECTION-SCREEN ULINE.</code> 가로선</li></ul>',
+ rules:['위 상자는 “도서 등록”, 글자는 Text Symbols 표','제목·저자 칸은 각각 한 줄 묶음 (COMMENT + PARAMETERS, 폭 30과 20, FOR FIELD 로 연결)','체크박스는 PARAMETERS 를 먼저 쓰고 COMMENT 를 뒤에 두며 FOR FIELD 로 연결한다','PARAMETERS 이름은 8글자 이내에서 자유롭게 정한다. FOR FIELD 뒤에는 같은 줄에 선언한 해당 PARAMETERS 이름을 쓴다.'],
+ tx:{sel:{},sym:{b01:'도서 등록',c01:'제목',c02:'저자',c03:'신간 도서',c04:'※ 등록 전에 도서 번호를 확인하세요'}},
+ starter:'REPORT yg01_206.\n\n* 목표 화면을 보고 구성한다\n\nSTART-OF-SELECTION.\n',
+ sol:'REPORT yg01_206.\n\nSELECTION-SCREEN BEGIN OF BLOCK b1 WITH FRAME TITLE TEXT-b01.\n  SELECTION-SCREEN BEGIN OF LINE.\n    SELECTION-SCREEN COMMENT 1(10) TEXT-c01 FOR FIELD pa_title.\n    PARAMETERS pa_title TYPE c LENGTH 30.\n  SELECTION-SCREEN END OF LINE.\n  SELECTION-SCREEN BEGIN OF LINE.\n    SELECTION-SCREEN COMMENT 1(10) TEXT-c02 FOR FIELD pa_auth.\n    PARAMETERS pa_auth TYPE c LENGTH 20.\n  SELECTION-SCREEN END OF LINE.\n  SELECTION-SCREEN SKIP 1.\n  SELECTION-SCREEN BEGIN OF LINE.\n    PARAMETERS pa_new AS CHECKBOX.\n    SELECTION-SCREEN COMMENT 3(20) TEXT-c03 FOR FIELD pa_new.\n  SELECTION-SCREEN END OF LINE.\nSELECTION-SCREEN END OF BLOCK b1.\nSELECTION-SCREEN ULINE.\nSELECTION-SCREEN COMMENT /1(40) TEXT-c04.\n\nSTART-OF-SELECTION.\n',
+ hints:['상자는 하나다. 상자 밖에 가로선과 설명 한 줄이 있다. 상자 안에서는 줄 묶음 둘, 빈 줄, 줄 묶음 하나 순서다.','줄 안의 PARAMETERS 는 라벨을 못 보여 주므로 COMMENT 가 라벨을 맡는다.'],
+ why:['BEGIN OF LINE 안의 입력 칸은 Selection Text 가 나오지 않아 COMMENT 로 라벨을 만든다.','FOR FIELD 를 쓰면 라벨을 눌렀을 때 그 칸으로 커서가 간다. 입력 칸·체크박스의 변수명 자체는 채점하지 않으며, FOR FIELD가 같은 줄의 실제 변수명과 일치하는지를 확인한다.','칸 위치(1, 3)는 채점하지 않고 순서와 글자·폭을 본다.']});
+function fieldByName(ns,name){for(const n of ns){if(n.name===name)return n;const child=fieldByName(n.ch||n.items||[],name);if(child)return child}}
+function cmp(code,p){const ref=parse(p.sol,p.tx),me=parse(code,p.tx);
+ if(me.err)return{err:me.err};
+ if(ref.err)return{err:E('목표 화면 해석 오류: '+ref.err.msg,ref.err.line)};
+ let initRows=[];
+ if(p.tx.init){
+  const name=fieldByName(me.root,'pa_name');
+  const validName=!!(me.init.present&&me.init.assigned.has('pa_name')&&name&&/^\p{L}{3}$/u.test(name.def||''));
+  if(validName)fieldByName(ref.root,'pa_name').def=name.def;
+  const ranges=me.init.ranges.so_date||[],r=ranges[0];
+  const validDate=!!(me.init.present&&ranges.length===1&&r.fromInit&&r.sign==='I'&&r.option==='EQ'&&r.low===INIT_TODAY&&!r.high);
+  const bookRanges=me.init.ranges.so_book||[];
+  initRows=[
+   {e:'INITIALIZATION: 회원 이름 (본인 이름 세 글자)',m:validName?'INITIALIZATION: '+name.def:'INITIALIZATION에서 세 글자 이름을 설정해야 함',ok:validName},
+   {e:'INITIALIZATION: SO_DATE — I / EQ / SY-DATUM / HIGH 공란, APPEND 1행',m:validDate?'INITIALIZATION: I / EQ / '+TODAY+' / HIGH 공란, APPEND 1행':(!ranges.length?'추가된 날짜 조건 없음':ranges.map(x=>(x.sign||'공란')+' / '+(x.option||'공란')+' / '+(x.low===INIT_TODAY?'SY-DATUM':x.low||'공란')+' / '+(x.high===INIT_TODAY?'SY-DATUM':x.high||'공란')+(x.fromInit?' (APPEND)':' (DEFAULT)')).join('; ')),ok:validDate}
+  ];
+  if(bookRanges.length) initRows.push({e:'SO_BOOK: 초기 조건 없음',m:'SO_BOOK: 초기 조건 '+bookRanges.length+'행',ok:false});
+ }
+ const a=desc(ref.root,0,[],p.strict,p.freeNames,p.freeRadioGroups?new Map():null,p.flexCharWidths),b=desc(me.root,0,[],p.strict,p.freeNames,p.freeRadioGroups?new Map():null,p.flexCharWidths);
+ const rows=[];const n=Math.max(a.length,b.length);let ok=1;
+ for(let i=0;i<n;i++){const r=a[i]===b[i];if(!r)ok=0;rows.push({e:a[i],m:b[i],ok:r})}for(const row of initRows){rows.push(row);if(!row.ok)ok=0}return{ok,rows}}
+if(typeof document!=='undefined')(function(){
+ const $=id=>document.getElementById(id);let cur,codes={},st={};
+ const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+ function nav(){$('nav').innerHTML='<div class="prog"><span id="pt"></span><div class="b2"><i id="pb"></i></div></div>'+P.map(p=>'<a data-id="'+p.id+'" class="'+(st[p.id]||'')+(cur&&cur.id===p.id?' on':'')+'"><div class="it"><span class="no">'+p.id+'</span><span>'+esc(p.title)+'</span></div><div class="stars">'+stars(p.level)+'</div></a>').join('');
+  const ok=P.filter(p=>st[p.id]==='pass').length;$('pt').textContent='통과 '+ok+' / '+P.length;$('pb').style.width=ok/P.length*100+'%';
+  $('nav').querySelectorAll('a').forEach(a=>a.onclick=()=>sel(+a.dataset.id))}
+ function tbl(h,rows){return '<table class="v"><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>'}
+ function sel(id){if(cur)codes[cur.id]=$('code').value;cur=P.find(p=>p.id===id);
+  $('pTitle').innerHTML=esc(cur.title)+' <span class="lv">'+stars(cur.level)+'</span>'+(cur.screenOnly?' <span class="chip">화면만 제시</span>':'');
+  $('pTags').innerHTML=cur.tags.map(t=>'<span class="chip">'+esc(t)+'</span>').join('');
+  $('dictBar').innerHTML=cur.dict?'<button class="btn" id="btnDict" aria-expanded="false" aria-controls="dictBox">'+U(cur.dict)+' 필드 확인하기</button><div id="dictBox"></div>':'';
+  if(cur.dict)$('btnDict').onclick=()=>{const b=$('dictBox'),btn=$('btnDict'),open=!b.innerHTML;b.innerHTML=open?dictHtml(cur.dict):'';btn.setAttribute('aria-expanded',String(open));btn.textContent=U(cur.dict)+' 필드 '+(open?'닫기':'확인하기')};
+  $('statement').innerHTML='<h3>문제</h3><div class="sec">'+cur.desc+'</div>'+'<div class="sec"><h4>규칙</h4><ul>'+cur.rules.map(r=>'<li>'+r+'</li>').join('')+'</ul></div>';
+  const tx=cur.tx,sr=Object.entries(tx.sel).map(([k,v])=>[k,esc(v)]),yr=Object.entries(tx.sym).map(([k,v])=>[k,esc(v)]);
+  $('target').innerHTML=screen(parse(cur.sol,cur.tx),cur.title);
+  $('texts').innerHTML=(sr.length?'<div class="sec"><h4>Selection Texts (입력 칸 라벨)</h4>'+tbl(['Name','Text'],sr)+'</div>':'')+(yr.length?'<div class="sec"><h4>Text Symbols</h4>'+tbl(['Sym','Text'],yr)+'</div>':'')+'<div class="sec"><small class="mu">DATA 로 미리 선언된 변수는 시작 코드에 들어 있다. 라벨은 위 표에서 오고, 표에 없는 이름은 대문자 이름이 그대로 나온다.</small></div>';
+  $('hints').innerHTML=cur.hints.map((h,i)=>'<details class="hint"><summary>'+(i+1)+'단계 힌트</summary><div class="hb">'+h+'</div></details>').join('')+(cur.syntaxHint?'<details class="hint"><summary>문법 힌트</summary><div class="hb">'+cur.syntaxHint+'</div></details>':'');
+  $('solBox').open=false;$('solBody').innerHTML='<pre class="sol">'+esc(cur.sol)+'</pre><div class="sec"><h4>왜 이렇게 풀었나</h4><ul>'+cur.why.map(e=>'<li>'+e+'</li>').join('')+'</ul></div>';
+  $('code').value=codes[id]!==undefined?codes[id]:cur.starter;$('prev').innerHTML='<div class="mu pad">실행을 누르면 내 코드의 화면이 여기에 나온다.</div>';$('errbox').innerHTML='';$('gradeCard').style.display='none';nav();window.scrollTo(0,0)}
+ function run(){const r=parse($('code').value,cur.tx);if(r.err){$('prev').innerHTML='';$('errbox').innerHTML='<div class="errbox"><b>오류'+(r.err.line?' ('+r.err.line+'행)':'')+'</b> '+esc(r.err.msg)+'</div>';return}
+  $('errbox').innerHTML='';$('prev').innerHTML=screen(r,cur.title)}
+ function grade(){run();const r=cmp($('code').value,cur);let h;
+  if(r.err){h='<div class="verdict ng">코드 오류로 채점할 수 없다: '+esc(r.err.msg)+'</div>';st[cur.id]='fail'}
+  else{h='<div class="verdict '+(r.ok?'ok':'ng')+'">'+(r.ok?'통과! 화면 구성이 목표와 같다. 정답 풀이와 비교해 보자.':'목표 화면과 다른 곳이 있다')+'</div>'+
+   '<table class="res"><tr><th>#</th><th>목표 화면</th><th>내 화면</th><th></th></tr>'+r.rows.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.e||'(없음)')+'</td><td>'+esc(x.m||'(없음)')+'</td><td class="'+(x.ok?'ok':'ng')+'">'+(x.ok?'✔':'✘')+'</td></tr>').join('')+'</table>';st[cur.id]=r.ok?'pass':'fail'}
+  $('grade').innerHTML=h;$('gradeCard').style.display='';nav();$('gradeCard').scrollIntoView({behavior:'smooth',block:'nearest'})}
+ $('btnRun').onclick=run;$('btnGrade').onclick=grade;$('btnReset').onclick=()=>{$('code').value=cur.starter;delete codes[cur.id]};
+ $('code').addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const t=e.target,s=t.selectionStart;t.value=t.value.slice(0,s)+'  '+t.value.slice(t.selectionEnd);t.selectionStart=t.selectionEnd=s+2}if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();run()}});
+ sel(1)})();
+if(typeof module!=='undefined')module.exports={P,parse,cmp,desc};
+</script>
+</body>
+</html>
