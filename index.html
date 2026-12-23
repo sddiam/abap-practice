@@ -1,0 +1,479 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ABAP 실습 | Layout & Field Catalog</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f8;color:#192e49;font:14px/1.65 system-ui,sans-serif}header,footer,nav,.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{background:#112943;color:white;padding:15px 3%;font-size:17px}header b{color:#7ee5ce;letter-spacing:1px}select{margin-left:auto;padding:8px;border-radius:6px}main{max-width:1660px;margin:auto;padding:22px 3%;display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px}article,section{background:white;border:1px solid #d7e0ed;border-radius:13px;min-width:0;overflow:hidden;align-self:start}article{padding:21px}h2{font-size:19px;margin:4px 0 16px;letter-spacing:-.7px}h3{font-size:14px;margin:17px 0 4px}small{color:#536b85}strong{color:#116e66}table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0}td,th{padding:6px;border-bottom:1px solid #e0e6ee;text-align:center}th,.bar,details{background:#f3f7fc}i{display:inline-block;border-radius:50%;width:11px;height:11px;margin-right:5px;background:var(--c)}button,select,summary{cursor:pointer;font:inherit;font-weight:600}button{color:#304965;border:1px solid #d7e0ed;background:white;padding:7px 12px;border-radius:7px;font-size:13px}button:hover{background:#e6efff}nav{padding:10px 14px 0;gap:0}nav button{border:none;border-radius:0;padding:12px;border-bottom:3px solid transparent}nav .on{color:#155bbf;border-color:#155bbf;background:#edf5ff}.bar,footer{padding:10px 16px}.bar span,footer span{margin-right:auto}#grade{background:#145aca;color:white}#box{position:relative;height:clamp(400px,58vh,820px);overflow:hidden;resize:vertical;min-height:220px}pre,textarea,#lines{margin:0;font:14px/23px Consolas,monospace;white-space:pre;tab-size:2;font-variant-ligatures:none}.ab-keyword{color:#164ed4;font-weight:bold}.ab-literal{color:#a02467}.ab-comment{color:#707070}details{padding:10px 12px;margin-top:14px}dialog{width:min(940px,95vw);border:0;border-radius:14px;color:inherit}dialog::backdrop{background:#10264085}dialog pre{overflow:auto;padding:16px;background:#f6f9fd}#result{padding:0 16px 12px}#result button{display:block;margin:5px 0;text-align:left}.bad{color:#ae4328}.ok{color:#087264}@media(max-width:920px){main{grid-template-columns:100%}pre,textarea,#lines{font-size:13px}}
+aside{min-width:0;padding:16px;background:white;border-radius:12px}aside pre{overflow:auto;background:#f4f7fc;padding:12px}select{max-width:100%}#box{isolation:isolate}#lines{z-index:2}.ab-keyword{font-weight:400}#result button{max-width:100%;overflow-wrap:anywhere}@media(max-width:600px){main{padding:10px;gap:10px}article{padding:14px}nav button{padding:7px;font-size:12px}.bar,footer{padding:8px}footer span{width:100%}}
+
+#box{background:#fff;color-scheme:light;--editor-size:14px}
+.editorShell{position:absolute;inset:0 0 0 45px;overflow:hidden}
+#paint,#code,#lines{font:400 var(--editor-size)/23px 'D2Coding',Consolas,'DejaVu Sans Mono',monospace;font-variant-ligatures:none;font-kerning:none;letter-spacing:normal;word-spacing:normal;white-space:pre;tab-size:2;box-sizing:border-box;padding:14px;border:0;margin:0;text-align:left;direction:ltr;overflow-wrap:normal;word-break:normal;text-indent:0;text-transform:none;text-size-adjust:none;-webkit-text-size-adjust:none}
+#paint{position:absolute;top:0;left:0;pointer-events:none;width:max-content;min-width:100%}
+#paint span{font:inherit;font-variant-ligatures:none;font-kerning:none}
+#code{display:block;position:relative;width:100%;height:100%;z-index:1;color:transparent;-webkit-text-fill-color:transparent;caret-color:#142844;background:transparent;overflow:auto;resize:none;outline:none}
+#code::selection{background:rgba(73,139,255,.29);color:transparent}
+#lines{position:absolute;left:0;top:0;width:45px;min-height:100%;padding:14px 9px;text-align:right;color:#8493a7;background:#f6f8fb;pointer-events:none;user-select:none}
+@media(max-width:920px){#box{--editor-size:13px}}
+@media(forced-colors:active){#paint{display:none}#code{color:CanvasText;-webkit-text-fill-color:CanvasText;background:Canvas;caret-color:CanvasText}}
+
+header{padding-block:12px}
+#pick{display:flex;margin-left:auto;gap:4px;background:#091f34;padding:4px;border-radius:13px;box-shadow:inset 0 0 0 1px #ffffff1a;max-width:100%;overflow:auto}
+#pick button{display:flex;flex:1 0 auto;align-items:center;justify-content:center;gap:9px;background:transparent;color:#c1cfdf;border:0;border-radius:9px;padding:7px 16px;white-space:nowrap;transition:background .15s,color .15s}
+#pick span{font:700 12px/23px system-ui;min-width:25px;border-radius:6px;background:#ffffff12;color:#a7bdd4}
+#pick button:hover{background:#1b3752;color:white}
+#pick button[aria-pressed=true]{background:#f6fffd;color:#103948;box-shadow:0 2px 6px #0002}
+#pick [aria-pressed=true] span{background:#b9f4e6;color:#076659}
+#pick button:focus-visible{outline:2px solid #67dcca;outline-offset:1px}
+@media(max-width:750px){#pick{width:100%}#pick button{padding:7px 5px;gap:6px;font-size:12px}header{font-size:15px}}
+</style>
+<header><b>ABAP</b> Layout &amp; Field Catalog<div id="pick" role="group" aria-label="문제 선택"></div></header>
+<main><article id="task">
+<strong>01　 Layout</strong><h2>조건에 맞춰 신호등 필드 생성하기</h2>
+SFLIGHT의 일반석 잔여 좌석 수에 따라 각 항공편의 상태를 ALV 신호등으로 표시하세요.
+<h3>① TOP INCLUDE</h3>GTY_FLIGHT에 문자형 1자리 필드 LIGHT를 추가하세요. 나머지 선언은 제공됩니다.
+<h3>② START-OF-SELECTION</h3>SEATSMAX에서 SEATSOCC를 뺀 값을 기준으로 GT_FLIGHT의 모든 행에 LIGHT 값을 반영하세요.
+<table><tr><th>잔여 좌석</th><th>LIGHT</th><th>표시</th></tr>
+<tr><td>0석</td><td>1</td><td><i style="--c:#e74751"></i>빨강</td></tr>
+<tr><td>1~9석</td><td>2</td><td><i style="--c:#f3bc21"></i>노랑</td></tr>
+<tr><td>10석 이상</td><td>3</td><td><i style="--c:#19aa77"></i>초록</td></tr></table>
+<h3>③ MODULE INIT_ALV_0100</h3>GS_LAYOUT의 예외 표시 필드에 LIGHT를 지정하세요. 메서드에서 필요한 주석을 풀고 DDIC 구조 SFLIGHT, 레이아웃, 출력 테이블을 연결하세요.
+<details><summary>힌트와 실행 환경</summary>INCLUDE TYPE 문장 뒤에 마침표를 찍고 TYPES를 다시 시작합니다. 작업 영역을 쓰면 MODIFY로 변경을 반영하세요. 레이아웃의 EXCP_FNAME을 확인하세요. 화면 0100과 PBO 모듈 연결은 준비된 것으로 가정합니다.</details>
+<p><small>점검은 주요 구문과 예시 데이터로 진행합니다. SAP 컴파일러가 지원하는 일부 표현은 판정하지 못할 수 있습니다.</small></p></article><aside><p>코드 입력과 채점은 파일을 다운로드한 뒤 Chrome 또는 Edge에서 열어 이용하세요.</p><h3>TOP INCLUDE</h3><pre>TYPES: BEGIN OF GTY_FLIGHT.
+         INCLUDE TYPE SFLIGHT.
+TYPES:   &quot; 여기에 신호등 필드 한 줄 추가
+
+       END OF GTY_FLIGHT.
+
+DATA: GT_FLIGHT TYPE STANDARD TABLE OF GTY_FLIGHT,
+      GS_FLIGHT TYPE GTY_FLIGHT,
+      GS_LAYOUT TYPE LVC_S_LAYO,
+      GO_ALV_GRID TYPE REF TO CL_GUI_ALV_GRID.</pre><h3>START-OF-SELECTION</h3><pre>START-OF-SELECTION.
+  SELECT * FROM SFLIGHT
+    INTO CORRESPONDING FIELDS OF TABLE GT_FLIGHT.
+
+  &quot; 잔여 좌석에 따라 각 행의 신호등을 설정하세요.
+
+
+  CALL SCREEN 0100.</pre><h3>MODULE INIT_ALV_0100</h3><pre>MODULE INIT_ALV_0100 OUTPUT.
+  IF GO_ALV_GRID IS INITIAL.
+    CREATE OBJECT GO_ALV_GRID
+      EXPORTING
+        I_PARENT = CL_GUI_CONTAINER=&gt;SCREEN0.
+
+    &quot; 신호등 필드를 레이아웃에 연결하세요.
+
+
+CALL METHOD GO_ALV_GRID-&gt;SET_TABLE_FOR_FIRST_DISPLAY
+*  EXPORTING
+*    I_BUFFER_ACTIVE               =                  &quot; Buffering Active
+*    I_BYPASSING_BUFFER            =                  &quot; Switch Off Buffer
+*    I_CONSISTENCY_CHECK           =                  &quot; Starting Consistency Check for Interface Error Recognition
+*    I_STRUCTURE_NAME              =                  &quot; Internal Output Table Structure Name
+*    IS_VARIANT                    =                  &quot; Layout
+*    I_SAVE                        =                  &quot; Save Layout
+*    I_DEFAULT                     = &#x27;X&#x27;              &quot; Default Display Variant
+*    IS_LAYOUT                     =                  &quot; Layout
+*    IS_PRINT                      =                  &quot; Print Control
+*    IT_SPECIAL_GROUPS             =                  &quot; Field Groups
+*    IT_TOOLBAR_EXCLUDING          =                  &quot; Excluded Toolbar Standard Functions
+*    IT_HYPERLINK                  =                  &quot; Hyperlinks
+*    IT_ALV_GRAPHICS               =                  &quot; Table of Structure DTC_S_TC
+*    IT_EXCEPT_QINFO               =                  &quot; Table for Exception Quickinfo
+*    IR_SALV_ADAPTER               =                  &quot; Internal Usage only !!! - obsolete
+  CHANGING
+    IT_OUTTAB                     =                  &quot; Output Table
+*    IT_FIELDCATALOG               =                  &quot; Field Catalog
+*    IT_SORT                       =                  &quot; Sort Criteria
+*    IT_FILTER                     =                  &quot; Filter Criteria
+*  EXCEPTIONS
+*    INVALID_PARAMETER_COMBINATION = 1                &quot; Wrong Parameter
+*    PROGRAM_ERROR                 = 2                &quot; Program Errors
+*    TOO_MANY_LINES                = 3                &quot; Too many Rows in Ready for Input Grid
+*    OTHERS                        = 4
+  .
+IF SY-SUBRC &lt;&gt; 0.
+* MESSAGE ID SY-MSGID TYPE SY-MSGTY NUMBER SY-MSGNO
+*   WITH SY-MSGV1 SY-MSGV2 SY-MSGV3 SY-MSGV4.
+ENDIF.
+  ENDIF.
+ENDMODULE.</pre></aside><section hidden><nav></nav><div class="bar"><span id="note"></span><button id="comment">* 주석 전환</button><button id="reset">탭 초기화</button></div>
+<div id="box"><div class="editorShell"><pre id="paint" aria-hidden="true"></pre><textarea id="code" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="ABAP 코드"></textarea></div><div id="lines" aria-hidden="true"></div></div>
+<footer><span><small id="status"></small></span><button id="answer">모범답안</button><button id="check">현재 탭 점검</button><button id="grade">전체 점검</button></footer><div id="result" aria-live="polite"></div></section></main>
+<dialog><button onclick="this.parentNode.close()" style="float:right">닫기</button><h2 id="heading"></h2><pre id="solution"></pre></dialog>
+<script>
+const abapWords=new Set(`REPORT PROGRAM MESSAGE-ID INCLUDE INITIALIZATION AT SELECTION-SCREEN START-OF-SELECTION END-OF-SELECTION OUTPUT INPUT PROCESS BEFORE AFTER MODULE ENDMODULE FORM ENDFORM PERFORM USING CHANGING TABLES TABLE DATA TYPES TYPE TYPE-POOLS LIKE REF TO OF STANDARD SORTED HASHED WITH UNIQUE NON-UNIQUE DEFAULT EMPTY KEY INITIAL SIZE VALUE LENGTH DECIMALS OCCURS HEADER LINE FIELD-SYMBOLS FIELD-SYMBOL CONSTANTS STATICS RANGES PARAMETERS PARAMETER SELECT-OPTIONS FOR BEGIN END BLOCK FRAME TITLE OBLIGATORY NO-EXTENSION NO INTERVALS RADIOBUTTON GROUP AS CHECKBOX USER-COMMAND MODIF ID VISIBLE MEMORY LOWER CASE WHEN OTHERS ENDCASE IF ELSEIF ELSE ENDIF AND OR NOT IS BOUND ASSIGNED SUPPLIED BETWEEN EQ NE LT LE GE GT IN CO CN CA NA CS NS CP NP SELECT FROM INTO CORRESPONDING FIELDS SINGLE DISTINCT UP ROWS JOIN INNER LEFT RIGHT OUTER CROSS ON WHERE ORDER BY ASCENDING DESCENDING ALL ENTRIES HAVING UNION ENDSELECT EXISTS NULL SUM COUNT MAX MIN AVG LOOP ENDLOOP ASSIGNING ASSIGN UNASSIGN READ INDEX BINARY SEARCH TRANSPORTING FIELDS APPEND INSERT MODIFY DELETE UPDATE COLLECT LINES SORT CLEAR FREE REFRESH DESCRIBE MOVE MOVE-CORRESPONDING ADD SUBTRACT MULTIPLY DIVIDE COMPUTE WRITE CONCATENATE CONDENSE SEPARATED SPACE SPLIT SHIFT REPLACE FIND TRANSLATE UPPER CONVERT STRING DO TIMES ENDDO WHILE ENDWHILE EXIT CONTINUE CHECK RETURN STOP LEAVE SCREEN CALL FUNCTION METHOD ENDMETHOD METHODS CLASS CLASS-METHODS CLASS-DATA DEFINITION IMPLEMENTATION PUBLIC PRIVATE PROTECTED SECTION ENDCLASS INTERFACES INTERFACE ENDINTERFACE CREATE OBJECT NEW SET HANDLER EVENT EVENTS IMPORTING EXPORTING RECEIVING RETURNING EXCEPTIONS EXCEPTION RAISING RAISE TRY CATCH ENDTRY MESSAGE DISPLAY PF-STATUS TITLEBAR STATUS DEFINE END-OF-DEFINITION GET TIME DATE FIELD CHAIN ENDCHAIN FORMAT SKIP ULINE HIDE INTO RESPECTING BLANKS SELECTION-SCREEN END-OF-PAGE TOP-OF-PAGE AT-LINE-SELECTION AT-USER-COMMAND EXIT-COMMAND EXCLUDING DESTINATION OPTIONAL REFERENCE CONV CAST CORRESPONDING BASE REDUCE COND SWITCH LOCAL FRIENDS FINAL DEFERRED INHERITING ALIASES IMPLEMENTED REDEFINITION ABSTRACT CANCEL BACK ASSERT BREAK-POINT WAIT UNTIL CLIENT SPECIFIED PACKAGE BUFFER BYPASSING RANGE COMPONENT STRUCTURE TABLE-LINE PARAMETERS TRANSACTION COMMIT WORK ROLLBACK AUTHORITY-CHECK SUBMIT VIA DIALOG INITIALIZATION`.split(/\s+/));
+const escapeAbap=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function highlightAbap(src){
+ const re=/^\*.*$|".*$|'(?:''|[^'])*'?|`(?:``|[^`])*`?|\|(?:\\.|[^|])*\|?|(?:@|!)?(?:<[a-z_]\w*>|[a-z_]\w*)(?:(?:->|=>|~|-)[a-z_]\w*)*|\d+|[^]/gi;
+ return src.split('\n').map(line=>{
+ let previous='';
+ return (line.match(re)||[]).map((token,i)=>{
+ const t=token.toUpperCase(),val=escapeAbap(token);
+ let cls='';
+ if((!i&&token[0]==='*')||token[0]==='"')cls='comment';
+ else if(["'",'`','|'].includes(token[0]))cls='literal';
+ else if(abapWords.has(t)&&!['PERFORM','FORM','MODULE','REPORT','METHOD','CLASS'].includes(previous))cls='keyword';
+ if(token.trim())previous=t;
+ return cls?'<span class="ab-'+cls+'">'+val+'</span>':val;
+ }).join('')
+ }).join('\n')
+}
+const $=s=>document.querySelector(s),t=$('#code')
+const topSource=`TYPES: BEGIN OF GTY_FLIGHT.
+         INCLUDE TYPE SFLIGHT.
+TYPES:   " 여기에 신호등 필드 한 줄 추가
+
+       END OF GTY_FLIGHT.
+
+DATA: GT_FLIGHT TYPE STANDARD TABLE OF GTY_FLIGHT,
+      GS_FLIGHT TYPE GTY_FLIGHT,
+      GS_LAYOUT TYPE LVC_S_LAYO,
+      GO_ALV_GRID TYPE REF TO CL_GUI_ALV_GRID.`
+const start=`START-OF-SELECTION.
+  SELECT * FROM SFLIGHT
+    INTO CORRESPONDING FIELDS OF TABLE GT_FLIGHT.
+
+  " 잔여 좌석에 따라 각 행의 신호등을 설정하세요.
+
+
+  CALL SCREEN 0100.`
+const init=`MODULE INIT_ALV_0100 OUTPUT.
+  IF GO_ALV_GRID IS INITIAL.
+    CREATE OBJECT GO_ALV_GRID
+      EXPORTING
+        I_PARENT = CL_GUI_CONTAINER=>SCREEN0.
+
+    " 신호등 필드를 레이아웃에 연결하세요.
+
+
+CALL METHOD GO_ALV_GRID->SET_TABLE_FOR_FIRST_DISPLAY
+*  EXPORTING
+*    I_BUFFER_ACTIVE               =                  " Buffering Active
+*    I_BYPASSING_BUFFER            =                  " Switch Off Buffer
+*    I_CONSISTENCY_CHECK           =                  " Starting Consistency Check for Interface Error Recognition
+*    I_STRUCTURE_NAME              =                  " Internal Output Table Structure Name
+*    IS_VARIANT                    =                  " Layout
+*    I_SAVE                        =                  " Save Layout
+*    I_DEFAULT                     = 'X'              " Default Display Variant
+*    IS_LAYOUT                     =                  " Layout
+*    IS_PRINT                      =                  " Print Control
+*    IT_SPECIAL_GROUPS             =                  " Field Groups
+*    IT_TOOLBAR_EXCLUDING          =                  " Excluded Toolbar Standard Functions
+*    IT_HYPERLINK                  =                  " Hyperlinks
+*    IT_ALV_GRAPHICS               =                  " Table of Structure DTC_S_TC
+*    IT_EXCEPT_QINFO               =                  " Table for Exception Quickinfo
+*    IR_SALV_ADAPTER               =                  " Internal Usage only !!! - obsolete
+  CHANGING
+    IT_OUTTAB                     =                  " Output Table
+*    IT_FIELDCATALOG               =                  " Field Catalog
+*    IT_SORT                       =                  " Sort Criteria
+*    IT_FILTER                     =                  " Filter Criteria
+*  EXCEPTIONS
+*    INVALID_PARAMETER_COMBINATION = 1                " Wrong Parameter
+*    PROGRAM_ERROR                 = 2                " Program Errors
+*    TOO_MANY_LINES                = 3                " Too many Rows in Ready for Input Grid
+*    OTHERS                        = 4
+  .
+IF SY-SUBRC <> 0.
+* MESSAGE ID SY-MSGID TYPE SY-MSGTY NUMBER SY-MSGNO
+*   WITH SY-MSGV1 SY-MSGV2 SY-MSGV3 SY-MSGV4.
+ENDIF.
+  ENDIF.
+ENDMODULE.`
+const answers=[topSource.replace('" 여기에 신호등 필드 한 줄 추가','LIGHT TYPE C LENGTH 1,'),start.replace('" 잔여 좌석에 따라 각 행의 신호등을 설정하세요.',`DATA LV_FREE TYPE I.
+  LOOP AT GT_FLIGHT INTO GS_FLIGHT.
+    LV_FREE = GS_FLIGHT-SEATSMAX - GS_FLIGHT-SEATSOCC.
+    IF LV_FREE = 0.
+      GS_FLIGHT-LIGHT = '1'.
+    ELSEIF LV_FREE < 10.
+      GS_FLIGHT-LIGHT = '2'.
+    ELSE.
+      GS_FLIGHT-LIGHT = '3'.
+    ENDIF.
+    MODIFY GT_FLIGHT FROM GS_FLIGHT TRANSPORTING LIGHT.
+  ENDLOOP.`),init.replace('" 신호등 필드를 레이아웃에 연결하세요.',"GS_LAYOUT-EXCP_FNAME = 'LIGHT'.").replace('*  EXPORTING','   EXPORTING').replace(/^\*? +(I_STRUCTURE_NAME|IS_LAYOUT|IT_OUTTAB) += +/gm,(_,k)=>'     '+k.padEnd(30)+'= '+({I_STRUCTURE_NAME:"'SFLIGHT'",IS_LAYOUT:'GS_LAYOUT',IT_OUTTAB:'GT_FLIGHT'})[k].padEnd(17))]
+const tasks=[{id:1,title:'조건에 맞춰 신호등 필드 생성하기',tabs:['TOP INCLUDE','START-OF-SELECTION','MODULE INIT_ALV_0100'],notes:['GTY_FLIGHT에 한 줄 추가','조회 후 화면 호출 전에 작성','행 선택 후 Ctrl + / 로 주석 전환'],base:[topSource,start,init],answers,checks:[checkTop,checkLoop,checkGrid],body:`
+<strong>01　 Layout</strong><h2>조건에 맞춰 신호등 필드 생성하기</h2>
+SFLIGHT의 일반석 잔여 좌석 수에 따라 각 항공편의 상태를 ALV 신호등으로 표시하세요.
+<h3>① TOP INCLUDE</h3>GTY_FLIGHT에 문자형 1자리 필드 LIGHT를 추가하세요. 나머지 선언은 제공됩니다.
+<h3>② START-OF-SELECTION</h3>SEATSMAX에서 SEATSOCC를 뺀 값을 기준으로 GT_FLIGHT의 모든 행에 LIGHT 값을 반영하세요.
+<table><tr><th>잔여 좌석</th><th>LIGHT</th><th>표시</th></tr>
+<tr><td>0석</td><td>1</td><td><i style="--c:#e74751"></i>빨강</td></tr>
+<tr><td>1~9석</td><td>2</td><td><i style="--c:#f3bc21"></i>노랑</td></tr>
+<tr><td>10석 이상</td><td>3</td><td><i style="--c:#19aa77"></i>초록</td></tr></table>
+<h3>③ MODULE INIT_ALV_0100</h3>GS_LAYOUT의 예외 표시 필드에 LIGHT를 지정하세요. 메서드에서 필요한 주석을 풀고 DDIC 구조 SFLIGHT, 레이아웃, 출력 테이블을 연결하세요.
+<details><summary>힌트와 실행 환경</summary>INCLUDE TYPE 문장 뒤에 마침표를 찍고 TYPES를 다시 시작합니다. 작업 영역을 쓰면 MODIFY로 변경을 반영하세요. 레이아웃의 EXCP_FNAME을 확인하세요. 화면 0100과 PBO 모듈 연결은 준비된 것으로 가정합니다.</details>
+<p><small>점검은 주요 구문과 예시 데이터로 진행합니다. SAP 컴파일러가 지원하는 일부 표현은 판정하지 못할 수 있습니다.</small></p>`}]
+
+function clean(x){return x.replace(/^\*.*$|".*$/gm,'').replace(/\s+/g,' ').trim().toUpperCase()}
+function checkTop(s){
+let m=s.match(/BEGIN OF GTY_FLIGHT\s*\.\s*INCLUDE TYPE SFLIGHT\s*\.\s*TYPES\s*:\s*(.*?)\s*,\s*END OF GTY_FLIGHT\s*\./)
+if(!m||!/^LIGHT(?:\s*\(\s*0*1\s*\))?\s+TYPE (?:C(?: LENGTH 0*1)?|CHAR0?1|XFELD|ABAP_BOOL)$/.test(m[1]))return 'LIGHT의 문자 타입, 길이, 쉼표와 구조 선언을 확인하세요.'
+}
+function checkGrid(s){
+let m=s.match(/MODULE INIT_ALV_0100 OUTPUT\.(.*?)GO_ALV_GRID\s*->\s*SET_TABLE_FOR_FIRST_DISPLAY\s*\(?\s*EXPORTING (.*?) CHANGING (.*?)\.(.*?)ENDMODULE\./)
+if(!m)return 'MODULE 내부에서 메서드 호출과 EXPORTING, CHANGING을 확인하세요.'
+if(!/GS_LAYOUT-EXCP_FNAME\s*=\s*'LIGHT'\s*\./.test(m[1]))return '호출 전에 GS_LAYOUT-EXCP_FNAME에 필드명을 지정하세요.'
+if(!/\bI_STRUCTURE_NAME\s*=\s*'SFLIGHT'/.test(m[2])||!/\bIS_LAYOUT\s*=\s*GS_LAYOUT\b/.test(m[2])||!/\bIT_OUTTAB\s*=\s*GT_FLIGHT\b/.test(m[3]))return '구조명, 레이아웃, 출력 테이블의 전달 위치와 값을 확인하세요.'
+if(/=\s*(?:\w+\s*=|CHANGING|\.)/.test(m[2]+' CHANGING '+m[3]+'.'))return '값 없이 주석을 해제한 매개변수가 있습니다.'
+}
+const samples=[0,1,9,10,11,5,27,2,8,100]
+function checkLoop(s){
+let m=s.match(/START-OF-SELECTION\s*\..*?INTO CORRESPONDING FIELDS OF TABLE GT_FLIGHT\s*\.(.*?)LOOP AT GT_FLIGHT (INTO|ASSIGNING) (?:DATA\(|FIELD-SYMBOL\()?([<>\w]+)\)?\s*\.(.*?)ENDLOOP\s*\..*?CALL SCREEN 0?100\s*\./)
+if(!m)return '조회와 CALL SCREEN 사이에서 GT_FLIGHT를 LOOP로 순회하세요.'
+let wa=m[3],rows=m[4].split('.').map(x=>x.trim()).filter(Boolean)
+if(!m[4].trim().endsWith('.'))return 'ENDLOOP 앞 문장의 마침표를 확인하세요.'
+for(let free of samples){
+let v=Object.create(null),stack=[],active=true,saved
+v[wa+'-SEATSMAX']=free<20?120:210;v[wa+'-SEATSOCC']=v[wa+'-SEATSMAX']-free
+function val(x){
+x=x.trim().replace(/^'(\d+)'$/,'$1')
+if(/^\d+$/.test(x))return +x
+if(x in v)return v[x]
+if(/^\( .* \)$/.test(x)&&!x.includes(') + ('))return val(x.slice(1,-1))
+let a=x.match(/^(.*) ([-+]) (.+)$/)
+if(a)return val(a[1])+(a[2]=='-'?-1:1)*val(a[3])
+throw Error(x)
+}
+function cond(x){
+x=x.trim().replace(/ IS INITIAL$/,' = 0')
+let b=x.match(/^(.*?) BETWEEN (.*?) AND (.*?)$/)
+if(b)return val(b[1])<=val(b[3])&&val(b[1])>=val(b[2])
+if(x.includes(' OR '))return x.split(' OR ').some(cond)
+if(x.includes(' AND '))return x.split(' AND ').every(cond)
+let a=x.match(/^(.+?)\s*(<=|>=|<>|=|<(?=\s|\d)|>(?!-)| EQ | LT | LE | GT | GE | NE )\s*(.+)$/)
+if(!a)throw Error(x)
+let l=val(a[1]),r=val(a[3])
+return {'=':l==r,EQ:l==r,'<>':l!=r,NE:l!=r,'<':l<r,LT:l<r,'>':l>r,GT:l>r,'<=':l<=r,LE:l<=r,'>=':l>=r,GE:l>=r}[a[2].trim()]
+}
+try{
+for(let line of rows){
+let a
+if(line.startsWith('IF ')){let yes=active&&cond(line.slice(3));stack.push({parent:active,yes});active=yes}
+else if(line=='ELSE'||line.startsWith('ELSEIF ')){let f=stack.at(-1);active=f.parent&&!f.yes&&(line=='ELSE'||cond(line.slice(7)));f.yes||=active}
+else if(line=='ENDIF')active=stack.pop().parent
+else if(!active)continue
+else if(a=line.match(/^MODIFY GT_FLIGHT FROM (\S+)(.*)$/)){
+if(a[1]==wa&&(!a[2].includes('TRANSPORTING')||/\bLIGHT\b/.test(a[2])))saved=v[wa+'-LIGHT']
+}
+else if(a=line.replace(/^MOVE (.+) TO (\S+)$/,'$2 = $1').replace(/^COMPUTE /,'').match(/^(?:DATA\()?([\w<>-]+)\)?\s*=\s*(.+)$/))v[a[1]]=val(a[2])
+else if(!/^DATA[: ]/.test(line))throw Error(line)
+}
+if(stack.length)return 'IF와 ENDIF의 짝을 확인하세요.'
+}catch(e){return '자동 판정 범위를 벗어난 구문입니다. IF, ELSEIF 및 산술식 형태를 확인하세요.'}
+if(m[2]=='ASSIGNING')saved=v[wa+'-LIGHT']
+if(saved==null)return '잔여 '+free+'석에서 LIGHT가 행에 반영되지 않았습니다. 대입 및 MODIFY 위치를 확인하세요.'
+if(saved!=(free==0?1:free<10?2:3))return '잔여 '+free+'석일 때 LIGHT가 '+saved+'입니다. 조건의 경계를 확인하세요.'
+}}
+function iconLoop(s){
+if(/-SETASOCC\b/.test(s))return '필드명 오타입니다. SETASOCC를 SEATSOCC로 수정하세요.'
+let m=s.match(/START-OF-SELECTION\s*\..*?INTO CORRESPONDING FIELDS OF TABLE GT_FLIGHT\s*\.(.*?)LOOP AT GT_FLIGHT (INTO|ASSIGNING) (?:DATA\(|FIELD-SYMBOL\()?([<>\w]+)\)?\s*\.(.*?)ENDLOOP\s*\..*?CALL SCREEN 0?100\s*\./)
+if(!m)return '조회와 CALL SCREEN 사이에서 GT_FLIGHT를 LOOP로 순회하세요.'
+let wa=m[3],rows=m[4].split('.').map(x=>x.trim()).filter(Boolean)
+if(!m[4].trim().endsWith('.'))return 'ENDLOOP 앞 문장의 마침표를 확인하세요.'
+for(let free of [-1,...samples]){
+let v=Object.create(null),stack=[],active=true,saved
+v[wa+'-SEATSMAX']=free<20?120:210;v[wa+'-SEATSOCC']=v[wa+'-SEATSMAX']-free
+function val(x){
+x=x.trim().replace(/^'(\d+)'$/,'$1')
+if(x==='ICON_RED_LIGHT'||x==="'@0A@'")return -101
+if(x==='ICON_GREEN_LIGHT'||x==="'@08@'")return -102
+if(/^\d+$/.test(x))return +x
+if(x in v)return v[x]
+if(/^\( .* \)$/.test(x)&&!x.includes(') + ('))return val(x.slice(1,-1))
+let a=x.match(/^(.*) ([-+]) (.+)$/)
+if(a)return val(a[1])+(a[2]=='-'?-1:1)*val(a[3])
+throw Error(x)
+}
+function cond(x){
+x=x.trim().replace(/ IS INITIAL$/,' = 0')
+let b=x.match(/^(.*?) BETWEEN (.*?) AND (.*?)$/)
+if(b)return val(b[1])<=val(b[3])&&val(b[1])>=val(b[2])
+if(x.includes(' OR '))return x.split(' OR ').some(cond)
+if(x.includes(' AND '))return x.split(' AND ').every(cond)
+let a=x.match(/^(.+?)\s*(<=|>=|<>|=|<(?=\s|\d)|>(?!-)| EQ | LT | LE | GT | GE | NE )\s*(.+)$/)
+if(!a)throw Error(x)
+let l=val(a[1]),r=val(a[3])
+return {'=':l==r,EQ:l==r,'<>':l!=r,NE:l!=r,'<':l<r,LT:l<r,'>':l>r,GT:l>r,'<=':l<=r,LE:l<=r,'>=':l>=r,GE:l>=r}[a[2].trim()]
+}
+try{
+for(let line of rows){
+let a
+if(line.startsWith('IF ')){let yes=active&&cond(line.slice(3));stack.push({parent:active,yes});active=yes}
+else if(line=='ELSE'||line.startsWith('ELSEIF ')){let f=stack.at(-1);active=f.parent&&!f.yes&&(line=='ELSE'||cond(line.slice(7)));f.yes||=active}
+else if(line=='ENDIF')active=stack.pop().parent
+else if(!active)continue
+else if(a=line.match(/^MODIFY GT_FLIGHT FROM (\S+)(.*)$/)){
+if(a[1]==wa&&(!a[2].includes('TRANSPORTING')||/\bSEAT_ICON\b/.test(a[2])))saved=v[wa+'-SEAT_ICON']
+}
+else if(a=line.replace(/^MOVE (.+) TO (\S+)$/,'$2 = $1').replace(/^COMPUTE /,'').match(/^(?:DATA\()?([\w<>-]+)\)?\s*=\s*(.+)$/))v[a[1]]=val(a[2])
+else if(!/^DATA[: ]/.test(line))throw Error(line)
+}
+if(stack.length)return 'IF와 ENDIF의 짝을 확인하세요.'
+}catch(e){return '자동 판정 범위를 벗어난 구문입니다. IF, ELSEIF 및 산술식 형태를 확인하세요.'}
+if(m[2]=='ASSIGNING')saved=v[wa+'-SEAT_ICON']
+if(saved==null)return '잔여 '+free+'석에서 SEAT_ICON이 행에 반영되지 않았습니다. 대입 및 MODIFY 위치를 확인하세요.'
+if(saved!=(free<=0?-101:-102))return (free<=0?'정원 이상일 때 빨간색':'정원 미만일 때 초록색')+' 아이콘이 저장되는지 확인하세요.'
+}}
+const decl2='TYPE-POOLS: ICON.\n\n'+topSource.replace('신호등','아이콘').replace('GS_LAYOUT TYPE LVC_S_LAYO,','GT_FCAT TYPE LVC_T_FCAT,\n      GS_FCAT TYPE LVC_S_FCAT,')
+const start2=start.replace('신호등','SEAT_ICON')
+const form2=`FORM SET_FIELDCATALOG.
+  " GT_FCAT은 비어 있습니다.
+
+  " 기존 SFLIGHT 필드 4개의 속성을 설정하고 각각 추가하세요.
+
+
+  " 아이콘 필드를 추가하세요.
+
+
+ENDFORM.`
+const init2=init.replace('    " 신호등 필드를 레이아웃에 연결하세요.',`    PERFORM SET_FIELDCATALOG.
+    CHECK GT_FCAT IS NOT INITIAL.
+    " 완성한 필드 카탈로그와 출력 테이블을 전달하세요.`)
+const specs=[['CARRID','COLTEXT',"'항공사 코드'"],['CONNID','COLTEXT',"'항공편 번호'"],['SEATSOCC','DO_SUM',"'X'"],['FLDATE','TECH',"'X'"]]
+const edits=[0,1,3,2].map(n=>{
+const [f,key,v]=specs[n]
+return `  CLEAR GS_FCAT.
+  GS_FCAT-FIELDNAME = '${f}'.
+  GS_FCAT-REF_TABLE = 'SFLIGHT'.
+  GS_FCAT-${key} = ${v}.
+  APPEND GS_FCAT TO GT_FCAT.`
+}).join('\n\n')
+const sol2=[decl2.replace('" 여기에 아이콘 필드 한 줄 추가','SEAT_ICON TYPE ICON-ID,'),start2.replace(/  " 잔여.*/,`  LOOP AT GT_FLIGHT INTO GS_FLIGHT.
+    IF GS_FLIGHT-SEATSOCC >= GS_FLIGHT-SEATSMAX.
+      GS_FLIGHT-SEAT_ICON = ICON_RED_LIGHT.
+    ELSE.
+      GS_FLIGHT-SEAT_ICON = ICON_GREEN_LIGHT.
+    ENDIF.
+    MODIFY GT_FLIGHT FROM GS_FLIGHT TRANSPORTING SEAT_ICON.
+  ENDLOOP.`),form2.replace('  " GT_FCAT은 비어 있습니다.','  REFRESH GT_FCAT.').replace(/  " 기존.*/,edits).replace(/  " 아이콘.*/,`  CLEAR GS_FCAT.
+  GS_FCAT-FIELDNAME = 'SEAT_ICON'.
+  GS_FCAT-COLTEXT   = '좌석 상태'.
+  GS_FCAT-ICON      = ABAP_ON.
+  GS_FCAT-OUTPUTLEN = 10.
+  APPEND GS_FCAT TO GT_FCAT.`),init2.replace(/^[* ] +IT_OUTTAB += +/m,'    IT_OUTTAB       = GT_FLIGHT   ').replace(/^\* +IT_FIELDCATALOG += +/m,'    IT_FIELDCATALOG = GT_FCAT     ')]
+function type2(s){
+if(!/BEGIN OF GTY_FLIGHT\s*\.\s*INCLUDE TYPE SFLIGHT\s*\.\s*TYPES\s*:\s*SEAT_ICON(?:\s*\(\s*0*4\s*\))? (?:LIKE ICON-ID|TYPE (?:ICON-ID|ICON_D|CHAR0?4|C LENGTH 0*4)|TYPE C(?=\s*,))\s*,\s*END OF GTY_FLIGHT\s*\./.test(s)||/SEAT_ICON TYPE C\s*,/.test(s))return 'GTY_FLIGHT에 SEAT_ICON을 ICON-ID와 호환되는 4자리 문자형으로 추가하세요.'
+}
+function grid2(s){
+let m=s.match(/MODULE INIT_ALV_0100 OUTPUT\s*\..*?PERFORM SET_FIELDCATALOG\s*\..*?GO_ALV_GRID\s*->\s*SET_TABLE_FOR_FIRST_DISPLAY\s*\(?\s*(.*?)CHANGING (.*?)\s*\. .*?ENDMODULE\s*\./)
+if(!m||!/[\b ]?\bIT_OUTTAB\s*=\s*GT_FLIGHT\b/.test(m[2])||! /\bIT_FIELDCATALOG\s*=\s*GT_FCAT\b/.test(m[2]))return '카탈로그 구성 후 CHANGING에서 GT_FLIGHT와 GT_FCAT을 전달하세요.'
+if(/=\s*(?:\w+\s*=|CHANGING|\.)/.test(m[1]+' CHANGING '+m[2]+'.')||m[1].trim()==='EXPORTING')return '값 없이 활성화한 매개변수 또는 빈 EXPORTING을 확인하세요.'
+}
+function catalog2(s){
+const form=s.match(/^FORM SET_FIELDCATALOG\s*\.(.*?)ENDFORM\s*\.$/)
+if(!form&&(/^(FORM )|\bENDFORM\b/.test(s)))return 'FORM과 ENDFORM의 짝을 확인하세요.'
+s=(form?form[1]:s).trim()
+let errors=[]
+if(/\bGS_FIELD_CAT\b/.test(s))errors.push('GS_FIELD_CAT 대신 TOP에 선언된 GS_FCAT을 사용하세요.')
+if(/'SEAT_ICON'\s*[^.\s]/.test(s)||s.endsWith("'SEAT_ICON'"))errors.push("‘SEAT_ICON’ 뒤에 마침표가 필요합니다.")
+if(errors.length)return errors.join(' ')
+if(s&&!s.endsWith('.'))return '마지막 문장에 마침표를 붙이세요.'
+let row={},rows=new Map()
+for(let line of s.split('.').map(x=>x.trim()).filter(Boolean)){
+let m
+if(/^CLEAR\s*:?\s*GS_FCAT$/.test(line)){row={};continue}
+if(/^(?:CLEAR|REFRESH|FREE) GT_FCAT(?:\[\])?$/.test(line)){rows.clear();continue}
+if(m=line.replace(/^MOVE (.+) TO (GS_FCAT-\w+)$/,'$2 = $1').match(/^GS_FCAT-(\w+)\s*=\s*('(?:[^']|'')*'|\w+)$/)){
+let v=m[2]
+row[m[1]]=/^(ABAP_ON|ABAP_TRUE)$/.test(v)?'X':/^(ABAP_OFF|ABAP_FALSE|SPACE)$/.test(v)?'':v.replace(/^'(.*)'$/,'$1')
+continue
+}
+if(/^(?:APPEND GS_FCAT TO|INSERT GS_FCAT INTO TABLE) GT_FCAT$/.test(line)){
+let f=row.FIELDNAME
+if(!f)return '추가하기 전에 FIELDNAME을 지정하세요.'
+if(rows.has(f))return f+'가 중복됩니다. 필드마다 한 번만 추가하세요.'
+rows.set(f,{...row});continue
+}
+return '구문과 마침표를 확인하세요. 이 탭은 빈 GT_FCAT에 GS_FCAT을 추가하는 방식으로 점검합니다. ('+line.slice(0,48)+')'
+}
+for(let [f,key,v] of specs){
+let r=rows.get(f),want=v.slice(1,-1)
+if(!r)return f+' 행을 GT_FCAT에 추가하세요.'
+if(r.REF_TABLE!=='SFLIGHT'||(r.REF_FIELD&&r.REF_FIELD!==f))return f+'의 REF_TABLE과 참조 필드를 확인하세요.'
+if(r[key]!==want&&!(key==='COLTEXT'&&!r.COLTEXT&&['SCRTEXT_S','SCRTEXT_M','SCRTEXT_L'].every(k=>r[k]===want)))return f+'의 '+key+' 값을 확인하세요.'
+if(f!=='FLDATE'&&(r.TECH==='X'||r.NO_OUT==='X')||f!=='SEATSOCC'&&r.DO_SUM==='X'||r.ICON==='X')return f+'에 다른 속성이 남았습니다. CLEAR GS_FCAT을 확인하세요.'
+}
+let i=rows.get('SEAT_ICON')
+if(!i)return 'SEAT_ICON 행을 추가하세요.'
+if(i.ICON!=='X')return 'GS_FCAT-ICON을 활성화하세요.'
+if(!/^\d+$/.test(i.OUTPUTLEN)||Number(i.OUTPUTLEN)<4)return 'SEAT_ICON의 OUTPUTLEN을 4 이상으로 설정하세요.'
+if(i.TECH==='X'||i.NO_OUT==='X'||i.DO_SUM==='X'||i.REF_TABLE==='SFLIGHT')return 'SEAT_ICON에 이전 행의 속성이 남았습니다. CLEAR GS_FCAT을 확인하세요.'
+}
+tasks.push({id:2,title:'FIELD CATALOG로 필드 속성 바꾸기',tabs:['TOP INCLUDE','START-OF-SELECTION','FORM SET_FIELDCATALOG','MODULE INIT_ALV_0100'],notes:['GTY_FLIGHT에 아이콘 필드 추가','조회 후 좌석 상태 설정','SFLIGHT 4개 필드와 아이콘 1개 직접 등록','CHANGING에 출력 정보 연결'],base:[decl2,start2,form2,init2],answers:sol2,checks:[type2,iconLoop,catalog2,grid2],body:`<strong>02　 Field Catalog</strong><h2>FIELD CATALOG로 필드 속성 바꾸기</h2>
+SFLIGHT의 기본 필드 속성을 변경하고 항공편별 일반석 예약 상태를 아이콘으로 표시하세요.
+<h3>① TOP INCLUDE</h3>GTY_FLIGHT에 SEAT_ICON 필드를 추가하세요. ICON-ID와 호환되는 4자리 문자형을 사용하세요.
+<h3>② START-OF-SELECTION</h3>일반석 예약 수(SEATSOCC)와 정원(SEATSMAX)을 비교해 GT_FLIGHT의 각 행에 아이콘을 저장하세요.
+<table><tr><th>상태</th><th>아이콘 상수</th></tr><tr><td><i style="--c:#e74751"></i>정원 이상</td><td>ICON_RED_LIGHT</td></tr><tr><td><i style="--c:#19aa77"></i>정원 미만</td><td>ICON_GREEN_LIGHT</td></tr></table>
+<h3>③ FORM SET_FIELDCATALOG</h3>빈 GT_FCAT에 아래 네 필드와 아이콘을 직접 추가하세요. 각 필드마다 GS_FCAT을 초기화하고 FIELDNAME과 속성을 지정한 후 APPEND하세요. 아래 네 필드의 REF_TABLE은 SFLIGHT입니다.
+<table><tr><th>필드</th><th>설정</th></tr><tr><td>CARRID</td><td>열 제목 ‘항공사 코드’</td></tr><tr><td>CONNID</td><td>열 제목 ‘항공편 번호’</td></tr><tr><td>SEATSOCC</td><td>실행 시 합계 표시 (DO_SUM)</td></tr><tr><td>FLDATE</td><td>출력 대상에서 제외 (TECH)</td></tr></table>
+SEAT_ICON을 새 행으로 추가하세요. ICON 속성을 활성화하고 OUTPUTLEN을 4 이상으로 설정하세요.
+<h3>④ MODULE INIT_ALV_0100</h3>필요한 주석을 풀고 출력 테이블 GT_FLIGHT와 완성된 GT_FCAT을 ALV에 전달하세요.
+<details><summary>힌트와 실행 환경</summary>열 제목은 COLTEXT로 지정합니다. CLEAR GS_FCAT은 작업 영역만 초기화합니다. APPEND GS_FCAT TO GT_FCAT으로 한 행씩 추가하세요. SEAT_ICON은 SFLIGHT에 없는 필드이므로 SFLIGHT 참조를 지정하지 마세요. 화면 0100과 PBO 연결은 준비되어 있습니다.</details>
+<p><small>자동 점검은 주요 구문을 확인합니다. SAP 컴파일러와 판정이 다를 수 있습니다.</small></p>`})
+
+let q,k,work,pos
+function paint(){
+$('#paint').innerHTML=highlightAbap(t.value)+'\n'
+$('#lines').textContent=t.value.split('\n').map((_,i)=>i+1).join('\n')
+movePaint()
+}
+function movePaint(){$('#paint').style.transform='translate('+(-t.scrollLeft)+'px,'+(-t.scrollTop)+'px)';$('#lines').style.transform='translateY('+(-t.scrollTop)+'px)'}
+t.addEventListener('scroll',movePaint)
+new ResizeObserver(movePaint).observe(t)
+function tab(i){
+if(k!=null)pos[k]=[t.selectionStart,t.selectionEnd,t.scrollTop,t.scrollLeft]
+k=i;t.value=work[k];let [a,b,y,x]=pos[k]||[0,0,0,0];t.setSelectionRange(a,b);paint();t.scrollTop=y;t.scrollLeft=x;movePaint()
+$('#note').textContent=q.notes[k]
+document.querySelectorAll('nav button').forEach((b,j)=>b.className=j==k?'on':'')
+}
+function load(i){
+q=tasks[i];work=q.base.slice();k=null;pos=[];$('#result').innerHTML='';$('#status').textContent='Tab 들여쓰기 · Ctrl + / 주석'
+try{work=JSON.parse(localStorage.getItem('alvPractice-v1-'+q.id))||work}catch{}
+if(q.id===2&&work[2].includes('GT_FCAT에는 SFLIGHT 기본 필드가 준비되어 있습니다.'))work[2]=work[2].replace('GT_FCAT에는 SFLIGHT 기본 필드가 준비되어 있습니다.','GT_FCAT은 비어 있습니다.').replace('기존 필드 4개의 속성을 변경하세요.','SFLIGHT 필드 4개를 추가하세요.')
+if(q.id===2)work[2]=work[2].replace(/^(FORM SET_FIELDCATALOG\.)\s*CLEAR GT_FCAT\.\s*CALL FUNCTION 'LVC_FIELDCATALOG_MERGE'[^.]*\.\s*IF SY-SUBRC <> 0\.\s*RETURN\.\s*ENDIF\./i,'$1')
+$('#task').innerHTML=q.body;$('nav').replaceChildren()
+q.tabs.forEach((s,j)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>tab(j);$('nav').append(b)})
+tab(0)
+}
+t.oninput=()=>{paint();work[k]=t.value;$('#result').replaceChildren()
+try{localStorage.setItem('alvPractice-v1-'+q.id,JSON.stringify(work));$('#status').textContent='이 브라우저에 저장됨'}catch{$('#status').textContent='현재 창에서만 유지됨'}}
+$('#comment').onclick=()=>{
+let a=t.value.lastIndexOf('\n',t.selectionStart-1)+1,b=t.value.indexOf('\n',Math.max(t.selectionStart,t.selectionEnd-1));if(b<0)b=t.value.length
+let lines=t.value.slice(a,b).split('\n'),off=lines.every(l=>!l||l.startsWith('*'))
+t.setRangeText(lines.map(l=>!l?'':off?l.slice(1):'*'+l).join('\n'),a,b,'select');t.focus();t.oninput()
+}
+t.onkeydown=e=>{if(e.key=='Tab'){e.preventDefault();t.setRangeText('  ',t.selectionStart,t.selectionEnd,'end');t.oninput()}if(e.ctrlKey&&e.code=='Slash'){e.preventDefault();$('#comment').click()}}
+$('#reset').onclick=()=>{if(confirm('현재 탭을 기본 코드로 되돌릴까요?')){t.value=q.base[k];t.oninput()}}
+$('#answer').onclick=()=>{$('#heading').textContent=q.tabs[k]+' · 모범답안';$('#solution').innerHTML=highlightAbap(q.answers[k]);$('dialog').showModal()}
+function grade(all){
+let r=$('#result');r.replaceChildren();let ok=true
+q.checks.forEach((fn,i)=>{if(!all&&i!=k)return
+let error=fn(clean(work[i])),b=document.createElement('button');if(error)ok=false
+b.className=error?'bad':'ok';b.textContent=q.tabs[i]+' · '+(error||'통과');b.onclick=()=>tab(i);r.append(b)})
+if(ok&&all&&q.id==1)r.insertAdjacentHTML('afterbegin','<strong>문제 1 통과 · ALV 출력 예시</strong><table><tr><th>상태</th><th>일반석 정원</th><th>예약석</th><th>잔여석</th></tr>'+samples.slice(0,4).map(n=>'<tr><td><i style="--c:'+(n==0?'#e74751':n<10?'#f3bc21':'#19aa77')+'"></i></td><td>120</td><td>'+(120-n)+'</td><td>'+n+'</td></tr>').join('')+'</table>')
+if(ok&&all&&q.id===2)r.insertAdjacentHTML('afterbegin','<strong>문제 2 통과 · ALV 출력 예시 (일부 열)</strong><table><tr><th>항공사 코드</th><th>항공편 번호</th><th>예약석</th><th>좌석 상태</th></tr><tr><td>AA</td><td>0017</td><td>120</td><td><i style="--c:#e74751"></i>만석</td></tr><tr><td>LH</td><td>0400</td><td>179</td><td><i style="--c:#19aa77"></i>여유</td></tr><tr><th colspan="2">합계</th><th>299</th><th></th></tr></table>')
+r.scrollIntoView({block:'nearest'})
+}
+$('#grade').onclick=()=>grade(true);$('#check').onclick=()=>grade(false)
+const picker=$('#pick')
+function choose(i){
+ if(q===tasks[i])return
+ load(i)
+ Array.from(picker.children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+}
+tasks.forEach((item,i)=>{
+ const b=document.createElement('button'),n=document.createElement('span')
+ n.textContent=String(item.id).padStart(2,'0')
+ b.append(n,({1:'신호등 설정',2:'필드 속성 변경'})[item.id]||item.title)
+ b.title=item.title
+ b.onclick=()=>choose(i)
+ b.onkeydown=e=>{
+ if(!['ArrowLeft','ArrowRight'].includes(e.key))return
+ e.preventDefault()
+ const j=(i+(e.key==='ArrowRight'?1:-1)+tasks.length)%tasks.length
+ picker.children[j].focus();choose(j)
+ }
+ picker.append(b)
+})
+choose(1)
+$('aside').remove();$('section').hidden=false;paint()
+</script></html>
